@@ -1,32 +1,48 @@
-# archery-form-trainer
+# README — archery-form-trainer
 
-**Status: Idee / Konzept (2026-12-14)** — Hobby-Projekt, noch kein Code, kein Prototyp, keine Demo, keine Benchmarks; alle Schwellen unkalibriert und zu messen.
+Проект: archery-form-trainer (the project repository).
 
-**DE:** Software, die den Schützen per Smartphone-Kamera (Seitenansicht, Stativ) filmt, die Körperpose schätzt (MediaPipe Pose / RTMPose) und typische Formfehler aus messbaren Größen ableitet: Stand und Schulterausrichtung, Höhe des Bogen-Schultergelenks, Zug-Elbogen auf der Pfeil-Linie, Ankerpunkt-Konstanz (Wiederholbarkeit über Schüsse), Kopfhaltung sowie Release-/Follow-through-Bewegung. Ausgabe pro Schuss: annotiertes Video/Skelett-Overlay und eine kurze Fehlerliste (Ist vs. Zielbereich), Verlauf über mehrere Schüsse. Verarbeitung lokal auf dem Telefon, keine Cloud.
+## Обзор проекта
 
-**EN:** Hobby project (concept): record the archer from the side with a phone on a tripod, estimate body pose (MediaPipe Pose / RTMPose) and derive typical form issues from measurable quantities — stance/shoulder alignment, bow-shoulder height, draw-elbow alignment, anchor-point consistency across shots, head position, release and follow-through movement. Per-shot output: annotated video/skeleton overlay plus a short issue list (actual vs. target range), history across shots. On-device processing, no cloud.
+**Цель:** Программа, которая снимает стрелок с фронта/стороны камеры (сторона), телефон на стативе, оценивает позу тела (MediaPipe Pose / RTMPose) и выводит типичные ошибки формы по измеримым величинам: стойка и направление плеч, высота Bogen-Schultergelenка, Bogenarm-Winkel (угол локтя брони), Zug-Ellenbogen-Proxy (прокси локтя брони), консистентность Anker (повторяемость по стрелкам), положение головы, поведение при release-/follow-through.
 
-## Zu untersuchende 2D-Proxies (Einschätzung, unkalibriert) / Candidate 2D proxies to evaluate
+**Функциональность:**
+- съёмка стрелка: стрелок снимается с фронта/стороны камеры (сторона), телефон на стативе;
+- оценка позы тела (MediaPipe Pose / RTMPose);
+- вывод типичных ошибок формы из измеримых величин;
+- на выходе на стрелку: аннотированный overlay (видео/скелет) + короткий список ошибок (Ist vs. Zielbereich);
+- история (verlauf) по стрелкам.
 
-| Bereich | Metrik | Typischer Fehler |
-|---|---|---|
-| Stand | Sichtbarer Fuß / Schulterlinie in der Bildebene (Näherung) | Eingeengte/verdrehte Haltung nur grob abschätzbar (Fuß-Orientierung aus COCO-Pose nicht zuverlässig) |
-| Bogenarm | Schulterhöhe, Ellenbogen-Winkel | Hochgezogene Schulter (shrug), gebeugter Bogenarm |
-| Zugarm | Ellenbogen-Höhe relativ zur Schulter-Anker-Linie in der Bildebene (Näherung) | Abfallender oder überhöhter Zug-Ellenbogen |
-| Anker | Handgelenk-Position nahe Kinn/Wange als Proxy; Streuung über Schüsse | Inkonsistenter Anker unter Wange/Kinn |
-| Kopf | Neigung/Stabilität des Kopfes im Bild | Kopf zur Sehne geneigt (Blickrichtung ist aus Pose nicht messbar) |
-| Release / Follow-through | Grobe Zug-Ellenbogen-Bewegung nach dem Lösen (kein Finger-Release messbar) | Ellenbogen fällt nach unten/vorn statt nach hinten |
+**Плановый стек (MVP на ПК):** MediaPipe Pose Tasks (33 keypoints, Handgelenк вместо Finger) на существующих записях; стрелок на стрелки помечаются/обрезаются вручную (без авто-сегментации); MVP-метрики: Bogenarm-Winkel (угол локтя брони) и Zug-Ellenbogen-Proxy (прокси локтя брони); позже — RTMPose через ONNX Runtime на Android (бенчмарк, вариант/FPS/терм. поведение пока не проверены).
 
-## Grenzen / Limitations
+**Ограничения / Limits:**
+- 2D-Pose из одной стороны: глубинная ошибка (например, точная линия стрелки) — только приближение;
+- камера должна быть неподвижна (статив, сторона);
+- бонус/фон и освещение влияют на детекцию позы;
+- цель не заменяет оценку тренера; целевые области — начальные значения, требуют калибровки с собственным видео/тренером;
+- без медицинской рекомендации: при боли прекращать тренировку.
 
-- 2D-Pose aus einer Ansicht: Tiefenfehler (z. B. exakte Pfeil-Linie) nur Näherung; Griff-/Fingerdetails sind mit Pose nicht auflösbar.
-- Kamera muss fest stehen (Stativ, Seitenansicht); Beleuchtung und Hintergrund beeinflussen die Erkennung.
-- Kein Ersatz für Trainerurteil; Zielbereiche sind Startwerte und müssen mit eigenem Video/Coach kalibriert werden.
+## Команда
 
-## Geplanter Stack / Planned stack
+| Роль | Ответственность |
+|---|---|
+| HR | процесс, SDLC, митигейы, координация |
+| Tehlid | дизайн, архитектура, способы реализации, ADR |
+| Timlid | тайминг, оценка объёмов, расписание |
+| direktor | scope, риски, финальное утверждение |
+| kontrolq | контрольные токи (KTP), пороги покрытия, тесты, приёмка |
+| soderlimo zapolneniq | проверка контента (README, требования, план относительно идеи) |
 
-MVP zuerst am PC: MediaPipe Pose Tasks (33 Keypoints, Handgelenk statt Finger) auf vorhandenen Aufnahmen, Schüsse manuell markiert/getrimmt (keine automatische Schuss-Segmentierung); MVP-Metriken: Bogenarm-Winkel und Zug-Ellenbogen-Proxy. RTMPose via ONNX Runtime auf Android ist ein späteres Benchmark-Ziel (Variante/FPS/Thermik unverifiziert). Videos lokal; Ziel: Verarbeitung auf dem Telefon ohne Netzwerk im MVP — für Aufnahmen mit Dritten Einwilligung und Klubregeln beachten, Stativ außerhalb der Schusslinie, keine Ablenkung des Schützen. Experimentell, kein medizinischer Rat — bei Schmerz Training abbrechen.
+## Как начать
 
-## Lizenz / License
+Сначала прочитайте исходную спецификацию проекта:
 
-MIT — siehe `LICENSE`.
+- [CONTEXT.md](CONTEXT.md) — исходная спецификация проекта.
+- [IDEA.md](IDEA.md) — анализ идеи (README репозитория, ограничения, 2D-прокси, плановый стек).
+- [TEAM.md](TEAM.md) — команда (роли и ответственности).
+- [DECOMPOSITION.md](DECOMPOSITION.md) — части, подзадачи, способы реализации.
+- [PLAN.md](PLAN.md) — SDLC-план с контрольными токами (KTP) и тестами для покрытия.
+
+## Статус
+
+Idee/Konzept (2026-12-14). Кода нет, бенчмарков нет, все пороги не калиброваны.
