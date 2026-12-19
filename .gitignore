@@ -5,3 +5,4 @@ videos/
 *.mp4
 *.mov
 .env
+.coverage

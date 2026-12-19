@@ -4,8 +4,9 @@ This module operates on synthetic or estimated pose keypoints and provides
 simple, uncalibrated proxies for archery form evaluation. All functions are
 pure and side-effect free so they can be unit-tested without a pose model.
 
-Keypoints are expected as a mapping of landmark names to 2D (or 3D) points.
-Each point must be indexable as ``point[0] == x`` and ``point[1] == y``.
+Keypoints are expected as a mapping of landmark names to points. A point may be
+either a sequence ``(x, y)`` (2D or 3D) or a mapping with ``"x"`` and ``"y"``
+keys, such as the dicts returned by ``pose.PoseEstimator.estimate``.
 Required landmark names for the provided helpers are:
 ``nose``, ``left_shoulder``, ``right_shoulder``, ``left_elbow``,
 ``right_elbow``, ``left_wrist``, ``right_wrist``, ``left_hip``,
@@ -15,23 +16,48 @@ Required landmark names for the provided helpers are:
 from __future__ import annotations
 
 import math
-from typing import Mapping, Sequence
+from typing import Any, Mapping, Sequence, Union
 
-Point = Sequence[float]
+Point = Union[Sequence[float], Mapping[str, float]]
 Keypoints = Mapping[str, Point]
 
 _VALID_SIDES = {"left", "right"}
 
 
-def _get_point(keypoints: Keypoints, name: str) -> Point:
-    """Return a named point from a keypoints mapping.
+def _as_xy(point: Point) -> tuple[float, float]:
+    """Normalize a point to an ``(x, y)`` float tuple.
+
+    Accepts either a sequence whose first two items are x and y, or a mapping
+    with ``"x"`` and ``"y"`` keys (e.g. ``{"x": 0.5, "y": 0.1, "z": 0.0,
+    "visibility": 0.9}``). Extra coordinates or fields are ignored.
 
     Args:
-        keypoints: Mapping of landmark names to points.
+        point: Sequence ``(x, y)`` or mapping with ``"x"`` and ``"y"``.
+
+    Returns:
+        A tuple ``(x, y)`` of floats.
+
+    Raises:
+        KeyError: If a mapping point lacks ``"x"`` or ``"y"``.
+        ValueError: If a sequence point has fewer than two coordinates.
+    """
+    if isinstance(point, Mapping):
+        return float(point["x"]), float(point["y"])
+    if len(point) < 2:
+        raise ValueError("Point must contain at least x and y coordinates")
+    return float(point[0]), float(point[1])
+
+
+def _get_point(keypoints: Keypoints, name: str) -> tuple[float, float]:
+    """Return a named point from a keypoints mapping as ``(x, y)``.
+
+    Args:
+        keypoints: Mapping of landmark names to points (sequences or
+            ``"x"``/``"y"`` mappings).
         name: Landmark name to retrieve.
 
     Returns:
-        The point associated with ``name``.
+        The ``(x, y)`` tuple associated with ``name``.
 
     Raises:
         KeyError: If ``name`` is not present in ``keypoints``.
@@ -39,13 +65,15 @@ def _get_point(keypoints: Keypoints, name: str) -> Point:
     """
     if name not in keypoints:
         raise KeyError(f"Missing keypoint: {name!r}")
-    point = keypoints[name]
-    if len(point) < 2:
-        raise ValueError(f"Keypoint {name!r} must contain at least x and y coordinates")
-    return point
+    try:
+        return _as_xy(keypoints[name])
+    except (KeyError, IndexError, TypeError, ValueError) as exc:
+        raise ValueError(
+            f"Keypoint {name!r} must contain at least x and y coordinates"
+        ) from exc
 
 
-def _side_point(keypoints: Keypoints, base: str, side: str) -> Point:
+def _side_point(keypoints: Keypoints, base: str, side: str) -> tuple[float, float]:
     """Return a side-specific landmark (e.g. ``left_shoulder``).
 
     Args:
@@ -156,9 +184,9 @@ def draw_elbow_proxy(keypoints: Keypoints, side: str = "right") -> float:
     elbow = _side_point(keypoints, "elbow", side)
     wrist = _side_point(keypoints, "wrist", side)
 
-    shoulder_x, shoulder_y = float(shoulder[0]), float(shoulder[1])
-    elbow_x, elbow_y = float(elbow[0]), float(elbow[1])
-    wrist_x, wrist_y = float(wrist[0]), float(wrist[1])
+    shoulder_x, shoulder_y = shoulder
+    elbow_x, elbow_y = elbow
+    wrist_x, wrist_y = wrist
 
     dx = wrist_x - shoulder_x
     if dx == 0.0:
@@ -170,3 +198,40 @@ def draw_elbow_proxy(keypoints: Keypoints, side: str = "right") -> float:
     t = (elbow_x - shoulder_x) / dx
     line_y_at_elbow_x = shoulder_y + t * (wrist_y - shoulder_y)
     return elbow_y - line_y_at_elbow_x
+
+
+def compute_metrics(
+    keypoints: Keypoints,
+    targets: Mapping[str, Any] | None = None,
+) -> dict[str, float]:
+    """Compute all available shot metrics from pose keypoints.
+
+    Currently computes ``"bow_arm_angle"`` and ``"draw_elbow_proxy"``. Sides
+    are read from ``targets`` (keys ``"bow_side"`` and ``"draw_side"``) and
+    default to ``"left"`` for the bow arm and ``"right"`` for the draw arm.
+    A metric is omitted, rather than raising, when its landmarks are missing
+    or when it is mathematically undefined for the given points.
+
+    Args:
+        keypoints: Mapping of landmark names to points. Points may be ``(x, y)``
+            sequences or mappings with ``"x"`` and ``"y"`` keys.
+        targets: Optional settings. Only the ``"bow_side"`` and ``"draw_side"``
+            entries are read here; other entries are ignored.
+
+    Returns:
+        Mapping of metric name to value. Empty if no metric could be computed.
+    """
+    options = targets or {}
+    bow_side = options.get("bow_side", "left")
+    draw_side = options.get("draw_side", "right")
+
+    metrics: dict[str, float] = {}
+    try:
+        metrics["bow_arm_angle"] = bow_arm_angle(keypoints, side=bow_side)
+    except (KeyError, ValueError):
+        pass
+    try:
+        metrics["draw_elbow_proxy"] = draw_elbow_proxy(keypoints, side=draw_side)
+    except (KeyError, ValueError):
+        pass
+    return metrics

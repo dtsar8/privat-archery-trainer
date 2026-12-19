@@ -7,7 +7,7 @@ must be adjusted with real video and coach feedback before use.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Mapping
 
 # Uncalibrated placeholder targets (Ist vs. Zielbereich).
 # Each entry maps a metric name to an inclusive [min, max] target range and a
@@ -100,3 +100,35 @@ def evaluate_shot(
             )
 
     return issues
+
+
+def detect_issues(
+    metrics: Mapping[str, Any],
+    targets: Mapping[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Detect out-of-range issues for a shot's metrics.
+
+    Thin wrapper around :func:`evaluate_shot` with the signature expected by
+    the pipeline. Only entries that can be range-checked are passed on: a
+    target must be a mapping with ``min`` and ``max``, and its metric must be
+    present in ``metrics``. Other entries in ``targets`` (for example the
+    side settings ``"bow_side"`` and ``"draw_side"`` used by
+    :func:`archery_trainer.metrics.compute_metrics`) are skipped, because
+    :func:`evaluate_shot` would fail on them.
+
+    Args:
+        metrics: Measured metric values for a single shot.
+        targets: Target definitions keyed by metric name. When ``None``,
+            ``DEFAULT_TARGETS`` is used.
+
+    Returns:
+        A list of issue dictionaries as returned by :func:`evaluate_shot`.
+    """
+    effective_targets = DEFAULT_TARGETS if targets is None else targets
+    rangeable_targets = {
+        name: target
+        for name, target in effective_targets.items()
+        if name in metrics and isinstance(target, Mapping) and "min" in target and "max" in target
+    }
+    rangeable_metrics = {name: metrics[name] for name in rangeable_targets}
+    return evaluate_shot(rangeable_metrics, rangeable_targets)
