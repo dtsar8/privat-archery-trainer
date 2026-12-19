@@ -75,12 +75,14 @@ def test_bow_arm_angle_slightly_bent():
 def _draw_kp(elbow_y: float):
     """Helper: build minimal keypoints for draw_elbow_proxy.
 
-    Shoulder line is horizontal (same y=0) between right and left shoulder.
-    Draw side is 'right'; elbow x is between shoulders, y is the variable.
+    Shoulder-wrist line is horizontal (y=0) from right shoulder to right wrist.
+    Draw side is 'right'; elbow x lies between shoulder and wrist, y is the variable.
+    With this layout the reference line is y=0 at elbow x, so the proxy equals elbow_y.
     """
     return {
         "right_shoulder": (0.0, 0.0),
         "right_elbow": (0.5, elbow_y),
+        "right_wrist": (1.0, 0.0),
         "left_shoulder": (1.0, 0.0),
     }
 
