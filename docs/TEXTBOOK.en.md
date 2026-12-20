@@ -52,7 +52,9 @@ Source: "Lecture 01. Stance (English Ver.)", Korea Archery Academy. Subtitles an
 - **Stance type (about 2:00).** No single solution fits everyone. The choice depends on the archer.
 - **Closed stance (about 5:00).** A closed stance can make the draw and anchor feel uncomfortable and difficult.
 - **Stance width (about 6:00).** Body balance must be kept throughout the whole shot. In the frame the archer stands side-on, with the bow raised above the head.
-- Gap: 7:00 to 8:00 not reviewed (advertisement). From 9:00 to 11:39 only partly reviewed.
+- **Centre of balance within the feet and body (about 7:30 to 9:30).** The instructor keeps the core tight and moves the weight slightly forward (about 5 degrees, according to the subtitle). In the frame the instructor supports the archer at the upper body; a blue guide line marks the body axis.
+- **Centre line from the target (about 10:30).** According to the subtitle, the feeling of the shot, the direction of pressure and the arrow group all change as a result of the stance. The topic is explained in the frame without an archer.
+- Gap: 8:00 to 9:30 only partly reviewed; 11:00 to 11:39 not reviewed.
 
 Status: reviewed (subtitles), not confirmed.
 

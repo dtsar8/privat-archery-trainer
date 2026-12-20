@@ -52,7 +52,9 @@ Quelle: „Lecture 01. Stance (English Ver.)“, Korea Archery Academy. Untertit
 - **Stellungstyp (ca. 2:00).** Es gibt keine Lösung, die für alle passt. Die Wahl hängt vom Schützen ab.
 - **Geschlossene Stellung (ca. 5:00).** Eine geschlossene Stellung kann Auszug und Ankergefühl unangenehm und schwer machen.
 - **Stellungsbreite (ca. 6:00).** Die Körperbalance muss während des ganzen Schusses erhalten bleiben. Im Bild steht der Schütze seitlich, der Bogen ist über dem Kopf angehoben.
-- Lücke: 7:00 bis 8:00 nicht ausgewertet (Werbeeinblendung). Ab 9:00 und bis 11:39 nur teilweise gesichtet.
+- **Schwerpunkt in Füßen und Körper (ca. 7:30 bis 9:30).** Der Trainer hält die Rumpfmuskulatur angespannt und verlagert das Gewicht leicht nach vorn (laut Untertitel etwa 5 Grad). Im Bild stützt der Trainer den Schützen am Oberkörper; eine blaue Hilfslinie zeigt die Körperachse.
+- **Mittellinie zum Ziel (ca. 10:30).** Laut Untertitel verändern sich Schussgefühl, Druckrichtung und Pfeilgruppe als Folge der Stellung. Das Thema wird im Bild ohne Schütze erklärt.
+- Lücke: 8:00 bis 9:30 nur teilweise gesichtet; 11:00 bis 11:39 nicht ausgewertet.
 
 Status: ausgewertet (Untertitel), nicht bestätigt.
 
