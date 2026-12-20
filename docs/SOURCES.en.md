@@ -111,3 +111,16 @@ Additional values from 8.1 (example model, not a norm): arrow length to diameter
 maximum bending vibration up to 3 % of arrow length; example tip mass 4.5 g.
 Not found: relation of draw length to body height or arm span in open sources.
 The Moscow sports standard (СМКС-01-023-09) contains no bow or arrow specifications.
+
+## 9. Open datasets and review articles (status 2026-12-21)
+
+Search of open repositories (Zenodo, Hugging Face). Author names and usernames are not listed.
+
+| No. | Title | Venue | Link | Licence | Content for the project |
+|---|---|---|---|---|---|
+| 9.1 | Literature Review: Kinematic Analysis of the Drawing and Release Phases in Archery Using TIASPORTS | Zenodo, 2026 (DOI 10.5281/zenodo.18607737) | https://doi.org/10.5281/zenodo.18607737 | CC BY 4.0 | Kinematics of the draw and release phases; overview of measurement methods |
+| 9.2 | Biomechanical Analysis of Archery Technique Movements based on Android Studio | Zenodo, 2025 (DOI 10.5281/zenodo.17076964) | https://doi.org/10.5281/zenodo.17076964 | CC BY 4.0 | Descriptive study of release technique in 14 male club archers; figures with source given |
+| 9.3 | Hugging Face dataset "Archery Front/Lateral View" (COCO keypoints, 17 points) | Hugging Face, licence not stated | https://huggingface.co/datasets/agomezj/ArcheryFrontLateralView-COCOKeypoints | **not stated** | **Not used.** The description states that the videos were taken from the public web; origin and licence are unclear. Annotations are not taken over either. |
+
+For 9.1 and 9.2, CC BY 4.0 applies: the source (title and DOI) must be credited; commercial use is also permitted.
+Entry 9.3 stays excluded until the dataset operator clarifies the licence.

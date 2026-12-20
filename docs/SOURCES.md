@@ -113,3 +113,16 @@ Ergänzende Werte aus 8.1 (Beispielmodell, kein Normwert): Pfeillänge zum Durch
 maximale Biegeschwingung bis 3 % der Pfeillänge; Beispielmasse Pfeilspitze 4,5 g.
 Nicht gefunden: Zusammenhang von Auszugslänge mit Körpergröße oder Armspannweite in offenen Quellen.
 Der Standard der Moskauer Sportbehörde (СМКС-01-023-09) enthält keine Angaben zu Bogen oder Pfeil.
+
+## 9. Offene Datensätze und Übersichtsarbeiten (Stand 2026-12-21)
+
+Recherche über offene Repositorien (Zenodo, Hugging Face). Autorennamen und Nutzernamen werden nicht genannt.
+
+| Nr. | Titel | Erscheinung | Link | Lizenz | Inhalt für das Projekt |
+|---|---|---|---|---|---|
+| 9.1 | Literature Review: Kinematic Analysis of the Drawing and Release Phases in Archery Using TIASPORTS | Zenodo, 2026 (DOI 10.5281/zenodo.18607737) | https://doi.org/10.5281/zenodo.18607737 | CC BY 4.0 | Kinematik der Auszugs- und Lösephase; Übersicht über Messverfahren |
+| 9.2 | Biomechanical Analysis of Archery Technique Movements based on Android Studio | Zenodo, 2025 (DOI 10.5281/zenodo.17076964) | https://doi.org/10.5281/zenodo.17076964 | CC BY 4.0 | Beschreibende Studie zur Lösetechnik bei 14 männlichen Clubschützen; Zahlen mit Quellenangabe |
+| 9.3 | Hugging-Face-Datensatz „Archery Front/Lateral View“ (COCO-Keypoints, 17 Punkte) | Hugging Face, ohne Angabe | https://huggingface.co/datasets/agomezj/ArcheryFrontLateralView-COCOKeypoints | **nicht angegeben** | **Nicht verwendet.** Die Beschreibung nennt aus dem Netz kopierte Videos; Herkunft und Lizenz sind ungeklärt. Auch die Annotationen werden nicht übernommen. |
+
+Für 9.1 und 9.2 gilt CC BY 4.0: Nennung der Quelle (Titel und DOI) ist Pflicht, Nutzung auch kommerziell erlaubt.
+Eintrag 9.3 bleibt bis zur Klärung der Lizenz beim Betreiber des Datensatzes ausgeschlossen.
