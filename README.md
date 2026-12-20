@@ -1,5 +1,7 @@
 # archery-form-trainer
 
+Deutsche Version: [README.de.md](README.de.md)
+
 ## Purpose
 
 The project develops a specialised local model that helps an archer identify flaws in their own technique with the classic Olympic recurve bow. The model is trained on data recorded by cameras during the shooting itself. It does not replace a coach and does not produce sporting scores: it shows in which phase of the shot, and by how much, the body position deviates from the reference described in instructional material.
