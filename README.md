@@ -1,66 +1,66 @@
 # archery-form-trainer
 
-## Назначение
+## Purpose
 
-Проект разрабатывает специализированную локальную модель, которая помогает спортсмену выявлять недостатки собственной техники стрельбы из классического олимпийского рекурсивного лука. Модель обучается на данных, собранных камерами во время самой стрельбы. Она не заменяет тренера и не выставляет спортивных оценок: она показывает спортсмену, в какой фазе выстрела и на сколько отклоняется положение тела от эталона, описанного в учебных пособиях.
+The project develops a specialised local model that helps an archer identify flaws in their own technique with the classic Olympic recurve bow. The model is trained on data recorded by cameras during the shooting itself. It does not replace a coach and does not produce sporting scores: it shows in which phase of the shot, and by how much, the body position deviates from the reference described in instructional material.
 
-## Что делает система
+## What the system does
 
-- Записывает стрельбу с одной или нескольких камер (минимум одна, боковой вид, стационарный штатив). Каждый выстрел выделяется в отдельный фрагмент.
-- Оценивает позу: туловище, голову, контур лица (подбородок и губы для якоря), кисти, колени и стопы.
-- Вычисляет измеримые величины по фазам выстрела: стойка, постановка, натяжение, якорь, раскрытие, выпуск, сопровождение.
-- Сравнивает величины с эталонными диапазонами и указывает, какой параметр отклоняется и в какой фазе.
-- Выводит замедленный повтор выстрела: фактическое положение и эталон контуром, с текстовым пояснением, что и как должно быть.
-- Хранит историю выстрелов локально.
+- Records shooting with one or more cameras (at least one, side view, fixed tripod). Each shot is cut into a separate clip.
+- Estimates pose: torso, head, facial contour (chin and lips for the anchor), hands, knees and feet.
+- Computes measurable quantities per shot phase: stance, set-up, draw, anchor, expansion, release, follow-through.
+- Compares the quantities with reference ranges and reports which parameter deviates and in which phase.
+- Produces a slow-motion replay of the shot with the actual position and the reference drawn as contours, with a text note on what should happen instead.
+- Stores the shot history locally.
 
-## Чего система не делает
+## What the system does not do
 
-- Не оценивает результат стрельбы (очки).
-- Не даёт медицинских рекомендаций.
-- Не передаёт видео и данные в облако: обработка локальная.
-- Не идентифицирует личность.
+- It does not score results.
+- It does not give medical advice.
+- It does not send video or data to the cloud; processing is local.
+- It does not identify individuals.
 
-## Модель и обучение
+## Model and training
 
-- Основа: готовые веса позы RTMPose и RTMW (COCO-17 и whole-body) с открытыми лицензиями, а также MediaPipe Pose как базовая линия сравнения.
-- Дообучение: специализированная локальная модель, которая дообучается на размеченном наборе кадров стрельбы. Набор формируется из открытых источников (см. `docs/SOURCES.md`) и из собственных записей с письменного согласия участников.
-- Аппаратная часть обучения: одноплатный компьютер NVIDIA Jetson Orin Nano (CUDA, 8 ГБ памяти). Вывод поддерживается на ПК и на Jetson.
-- Эталонные диапазоны стартовые и не калиброваны. Калибровка требует проверенного набора записей и экспертной разметки.
+- Base: ready-made pose weights RTMPose and RTMW (COCO-17 and whole-body) with open licences; MediaPipe Pose serves as the baseline for comparison.
+- Fine-tuning: a specialised local model fine-tuned on a labelled set of shooting frames. The set is built from open sources (see `docs/SOURCES.md`) and from own recordings made with written consent of the participants.
+- Training hardware: single-board NVIDIA Jetson Orin Nano (CUDA, 8 GB memory). Inference runs on a PC and on the Jetson.
+- Reference ranges are initial and uncalibrated. Calibration requires a verified recording set and expert labelling.
 
-**Текущий статус обучения:** дообучение не выполнено. Существует предварительная автоматическая разметка (псевдоразметка) девяти фотографий и примерно сорока кадров одного видео. Она используется только для проверки конвейера.
+**Current training status:** fine-tuning has not been run. Automatic pseudo-labels exist for nine photographs and about forty frames of one video. They are used only to test the pipeline.
 
-## Источники
+## Sources
 
-Все источники, использованные для обучения, проверки и справки (названия, ссылки, условия использования), перечислены в [`docs/SOURCES.md`](docs/SOURCES.md). Видеофайлы и изображения сторонних авторов в репозиторий не включаются. Репозиторий содержит только код, тесты, конфигурации, веса моделей и документы.
+All sources used for training, validation and reference (titles, links, terms of use) are listed in [`docs/SOURCES.md`](docs/SOURCES.md). Third-party video and image files are not included in the repository. The repository contains only code, tests, configurations, model weights and documents.
 
-## Данные с камер и приватность
+## Camera data and privacy
 
-- Видео хранится только локально и не публикуется.
-- В отчётах и выходных материалах отображаются скелет и контур, лица не сохраняются.
-- Съёмка третьих лиц выполняется только с их согласия.
+- Video is stored locally only and is not published.
+- Reports and output show the skeleton and contours; faces are not stored.
+- Recording third parties is done only with their consent.
 
-## Ограничения
+## Limitations
 
-- Двумерная проекция: глубинные ошибки и линия стрелы оцениваются приближённо. Трёхмерные величины появляются только при калиброванной многокамерной съёмке.
-- Фон, освещение и одежда влияют на качество оценки позы.
-- Пороги не заменяют оценку тренера и требуют калибровки.
-- При боли тренировку следует прекратить.
+- Two-dimensional projection: depth errors and the arrow line are approximate. Three-dimensional quantities require calibrated multi-camera recording.
+- Background, lighting and clothing affect pose estimation quality.
+- Thresholds do not replace a coach's judgement and need calibration.
+- Training stops when pain occurs.
 
-## Статус (2026-12-20)
+## Status (2026-12-20)
 
-- Реализованы: модули метрик, правил оценки, конвейер обработки, наложение на кадр, история выстрелов, командный интерфейс, бэкенд RTMPose (ONNX). Проходят 86 тестов, 2 пропущены.
-- На открытых фотографиях проверены метрики позы: угол локтя лука, стойка, положение таза относительно стоп.
-- Не реализованы: обучение и дообучение модели, собственный набор записей, многокамерная съёмка, распознавание фаз выстрела, замедленный повтор с эталоном.
+- Implemented: metric modules, assessment rules, processing pipeline, frame overlay, shot history, command-line interface, RTMPose backend (ONNX). 86 tests pass, 2 skipped.
+- Pose metrics verified on open photographs: bow-arm angle, stance, pelvis position relative to the feet.
+- Not implemented: model training and fine-tuning, own recording set, multi-camera capture, shot phase recognition, slow-motion replay with reference.
 
-## Документы
+## Documents
 
-- [`IDEA.md`](IDEA.md) — концепция.
-- [`docs/SOURCES.md`](docs/SOURCES.md) — источники.
-- [`docs/STANCE.md`](docs/STANCE.md) — метрики стойки.
-- [`docs/LIMITS.md`](docs/LIMITS.md) — ограничения.
-- [`docs/adr/`](docs/adr/) — архитектурные решения.
-- [`PLAN.md`](PLAN.md), [`DECOMPOSITION.md`](DECOMPOSITION.md), [`TEAM.md`](TEAM.md) — план, декомпозиция, роли.
+- [`IDEA.md`](IDEA.md) — concept.
+- [`docs/SOURCES.md`](docs/SOURCES.md) — sources.
+- [`docs/STANCE.md`](docs/STANCE.md) — stance metrics.
+- [`docs/LIMITS.md`](docs/LIMITS.md) — limitations.
+- [`docs/adr/`](docs/adr/) — architecture decisions.
+- [`PLAN.md`](PLAN.md), [`DECOMPOSITION.md`](DECOMPOSITION.md), [`TEAM.md`](TEAM.md) — plan, decomposition, roles.
 
-## Лицензия
+## Licence
 
-MIT (см. `LICENSE`). Лицензии используемых весов и данных указаны в `docs/SOURCES.md`.
+MIT (see `LICENSE`). Licences of the weights and data used are listed in `docs/SOURCES.md`.
