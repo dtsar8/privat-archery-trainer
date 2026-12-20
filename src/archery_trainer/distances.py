@@ -78,6 +78,10 @@ SETUP_FIELDS: tuple[str, ...] = (
     "stance_width_ratio",  # target stance width / torso length (see docs/STANCE.md)
     "anchor_id",           # anchor point reference
     "draw_weight_kg",      # draw weight used at this distance
+    "bow_mass_kg",         # bow with sight, stabilizers and accessories (not in public sources; coach)
+    "arrow_length_cm",     # arrow length; typical 75–96 cm (source S3), coach sets it
+    "arrow_mass_gr",       # complete arrow mass in grains; coach or manufacturer data
+    "arrow_spine",         # spine rating as used by the arrow maker; matched to draw weight
     "notes",               # free text from the coach
 )
 
@@ -106,6 +110,12 @@ def validate_setup(record: Mapping[str, Any]) -> list[str]:
     for name in SETUP_FIELDS:
         if name not in record:
             problems.append(f"missing field: {name}")
+    length = record.get("arrow_length_cm")
+    if length is not None and not (45 <= float(length) <= 152):
+        problems.append("arrow_length_cm outside 45..152 cm (historical range in S3)")
+    mass = record.get("bow_mass_kg")
+    if mass is not None and not (0.2 <= float(mass) <= 15):
+        problems.append("bow_mass_kg outside 0.2..15 kg (plausibility check only)")
     kg = record.get("draw_weight_kg")
     if kg is not None and not (0 < float(kg) <= 120):
         problems.append("draw_weight_kg outside 0..120 kg")

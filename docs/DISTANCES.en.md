@@ -16,6 +16,10 @@ A coach sets them for each archer, bow and distance.
   https://en.wikipedia.org/wiki/Target_archery (retrieved 2026-12-20).
 - **S2** — Wikipedia (German), article "Bogenschießen", licence CC BY-SA 4.0,
   https://de.wikipedia.org/wiki/Bogenschie%C3%9Fen (retrieved 2026-12-20).
+- **S3** — Wikipedia (English), article "Arrow", licence CC BY-SA 4.0,
+  https://en.wikipedia.org/wiki/Arrow (retrieved 2026-12-20).
+- **S4** — arXiv 1511.02250, "The physics of archery: bow, arrow and shooting" (abstract only read),
+  https://arxiv.org/abs/1511.02250 (retrieved 2026-12-20).
 
 Both articles refer to the rules of World Archery (WA) and of the German Shooting Sport and
 Archery Federation (DSB). The rulebooks themselves were not opened for this list. Before any
@@ -66,6 +70,16 @@ Each distance has its own record with the fields below. All fields are empty whe
 
 The settings are not taken from any source. They come from shooting practice and are calibrated
 for each archer.
+
+**Equipment per archer and distance** (also in `SETUP_FIELDS`):
+- `bow_mass_kg`: mass of the bow with sight, stabilizers and accessories. The public sources
+  (S1, S2, S3) give no value. The coach records it.
+- `arrow_length_cm`: typical length per S3 is 75–96 cm; historical range 45–152 cm. Length depends on
+  the archer and the draw length. The sources give no formula; the coach sets the length.
+- `arrow_mass_gr` and `arrow_spine`: arrow mass and spine come from the manufacturer or the coach.
+  According to S3, stronger bows need stiffer arrows. The sources used contain no numeric table.
+- Checks in `validate_setup`: arrow length 45 to 152 cm (historical range in S3), bow mass
+  0.2 to 15 kg (plausibility check only, not sourced).
 
 ## 5. Environment (outdoor)
 

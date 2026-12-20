@@ -69,3 +69,18 @@ def test_validate_reports_missing_field_and_unknown_distance():
     problems = validate_setup({"distance": "nope"})
     assert any("unknown distance" in p for p in problems)
     assert any("missing field" in p for p in problems)
+
+
+def test_equipment_fields_are_in_schema():
+    rec = empty_setup("outdoor-70")
+    for name in ("bow_mass_kg", "arrow_length_cm", "arrow_mass_gr", "arrow_spine"):
+        assert name in rec and rec[name] is None
+
+
+def test_arrow_length_and_bow_mass_are_checked():
+    rec = empty_setup("outdoor-70")
+    rec["arrow_length_cm"] = 300
+    rec["bow_mass_kg"] = 40
+    problems = validate_setup(rec)
+    assert any("arrow_length_cm" in p for p in problems)
+    assert any("bow_mass_kg" in p for p in problems)

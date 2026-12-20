@@ -22,6 +22,8 @@ Trainingsdaten verwendet wurden.
 | 1.3 | How To Shoot A Recurve Bow – Olympic Archery Technique | Videomaterial zur Technik des olympischen Recurvebogens | https://www.youtube.com/watch?v=rDlLPWyKJwY | Standardlizenz YouTube | Referenz: Abfolge der Schussphasen (Stand, Vorbereitung, Auszug, Anker, Öffnung, Lösen, Nachhalten) | Nach Kapitelübersicht gesichtet, nicht für Training genutzt |
 | 1.4 | Archery (Artikel) | Wikipedia (Englisch) | https://en.wikipedia.org/wiki/Archery | CC BY-SA 4.0 | Referenz: neutraler und offener Stand, Beschreibung der modernen Form | Gelesen, nicht für Training genutzt |
 | 1.5 | Archery in slow motion S01E05 | Videoserie über Bogenschießen in Zeitlupe, YouTube-Kanal | https://www.youtube.com/watch?v=Vea873hZ82A | Standardlizenz YouTube; lokale Nutzung für die Forschung | Trainingskandidat: 421 Bilder, davon 43 (jedes zehnte) mit automatischem Label | Bilder ausgewählt und automatisch gelabelt (Pseudolabel); manuelle Prüfung nicht durchgeführt |
+| 1.6 | Arrow (Artikel) | Wikipedia (Englisch) | https://en.wikipedia.org/wiki/Arrow | CC BY-SA 4.0 | Referenz: typische Pfeillänge 75–96 cm; historische Spanne 45–152 cm; Hinweis, dass stärkere Bögen steifere Pfeile (mehr Spine) brauchen | Gelesen; Pfeilangaben als Startwerte und Prüfung, keine Trainingsdaten |
+| 1.7 | The physics of archery: bow, arrow and shooting (arXiv 1511.02250) | Wissenschaftliche Vorabveröffentlichung, arXiv | https://arxiv.org/abs/1511.02250 | arXiv-Lizenz laut Eintrag (offen zugänglich) | Referenz: Mechanik von Bogen und Pfeil, Flug des Pfeils | Nur Zusammenfassung gelesen; Volltext und Zahlen nicht ausgewertet |
 
 ## 2. Bilder zur Prüfung und als Referenz
 

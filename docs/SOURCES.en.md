@@ -21,6 +21,8 @@ excerpts were not copied and not used as training data.
 | 1.3 | How To Shoot A Recurve Bow – Olympic Archery Technique | Video material on Olympic recurve technique | https://www.youtube.com/watch?v=rDlLPWyKJwY | Standard YouTube licence | Reference: sequence of shot phases (stance, set-up, draw, anchor, expansion, release, follow-through) | Reviewed by chapter overview, not used for training |
 | 1.4 | Archery (article) | Wikipedia (English) | https://en.wikipedia.org/wiki/Archery | CC BY-SA 4.0 | Reference: neutral and open stance, description of modern form | Read, not used for training |
 | 1.5 | Archery in slow motion S01E05 | Slow-motion archery video series, YouTube channel | https://www.youtube.com/watch?v=Vea873hZ82A | Standard YouTube licence; local use for research | Training candidate: 421 frames, of which 43 (every tenth) carry automatic labels | Frames selected and automatically labelled (pseudo-labels); manual review not yet done |
+| 1.6 | Arrow (article) | Wikipedia (English) | https://en.wikipedia.org/wiki/Arrow | CC BY-SA 4.0 | Reference: typical arrow length 75–96 cm; historical range 45–152 cm; stronger bows need stiffer arrows (more spine) | Read; arrow values are starting values and checks, not training data |
+| 1.7 | The physics of archery: bow, arrow and shooting (arXiv 1511.02250) | Scientific preprint, arXiv | https://arxiv.org/abs/1511.02250 | arXiv licence as stated on the entry (openly accessible) | Reference: mechanics of bow and arrow, arrow flight | Abstract only read; full text and figures not evaluated |
 
 ## 2. Images for validation and reference
 

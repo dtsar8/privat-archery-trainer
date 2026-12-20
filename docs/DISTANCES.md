@@ -17,6 +17,10 @@ festgelegt.
   https://en.wikipedia.org/wiki/Target_archery (abgerufen 2026-12-20).
 - **S2** — Wikipedia (Deutsch), Artikel „Bogenschießen“, Lizenz CC BY-SA 4.0,
   https://de.wikipedia.org/wiki/Bogenschie%C3%9Fen (abgerufen 2026-12-20).
+- **S3** — Wikipedia (Englisch), Artikel „Arrow“, Lizenz CC BY-SA 4.0,
+  https://en.wikipedia.org/wiki/Arrow (abgerufen 2026-12-20).
+- **S4** — arXiv 1511.02250, „The physics of archery: bow, arrow and shooting“ (nur Zusammenfassung gelesen),
+  https://arxiv.org/abs/1511.02250 (abgerufen 2026-12-20).
 
 Beide Artikel verweisen auf die Regelwerke von World Archery (WA) und des Deutschen
 Schützenbundes (DSB). Die Regelwerke selbst wurden für diese Liste nicht geöffnet. Vor einer
@@ -67,6 +71,18 @@ Jede Distanz erhält einen eigenen Datensatz mit diesen Feldern. Alle Felder sin
 
 Die Einstellungen werden nicht aus Quellen übernommen. Sie entstehen aus der Schießpraxis und
 werden je Schütze kalibriert.
+
+**Ausrüstung je Schütze und Distanz** (zusätzlich in `SETUP_FIELDS`):
+- `bow_mass_kg`: Masse des Bogens mit Visier, Stabilisatoren und Zubehör. Öffentliche Quellen
+  nennen dafür keinen Wert (S1, S2, S3). Der Trainer erfasst ihn.
+- `arrow_length_cm`: typische Länge laut S3 75–96 cm, historisch 45–152 cm. Die Länge richtet sich
+  nach dem Schützen und der Auszuglänge. Eine Formel aus den Quellen gibt es nicht; der Trainer legt
+  sie fest.
+- `arrow_mass_gr` und `arrow_spine`: Pfeilmasse und Spine stammen vom Hersteller oder vom
+  Trainer. Laut S3 brauchen stärkere Bögen steifere Pfeile. Eine Zahlentabelle dazu ist in den
+  genutzten Quellen nicht enthalten.
+- Prüfbereiche in `validate_setup`: Pfeillänge 45 bis 152 cm (historische Spanne aus S3),
+  Bogenmasse 0,2 bis 15 kg (nur Plausibilitätsprüfung, keine Quelle).
 
 ## 5. Umgebung (outdoor)
 
