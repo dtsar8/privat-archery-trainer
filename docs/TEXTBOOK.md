@@ -52,6 +52,10 @@ Quelle: „Lecture 01. Stance (English Ver.)“, Korea Archery Academy. Untertit
 - **Stellungstyp (ca. 2:00).** Es gibt keine Lösung, die für alle passt. Die Wahl hängt vom Schützen ab.
 - **Geschlossene Stellung (ca. 5:00).** Eine geschlossene Stellung kann Auszug und Ankergefühl unangenehm und schwer machen.
 - **Stellungsbreite (ca. 6:00).** Die Körperbalance muss während des ganzen Schusses erhalten bleiben. Im Bild steht der Schütze seitlich, der Bogen ist über dem Kopf angehoben.
+- **Quadratische Stellung (ca. 1:40 bis 1:50).** Beine parallel zur Schusslinie, die Füße stehen auf einer Markierung am Boden. Laut Untertitel ist die quadratische Stellung für Anfänger eine gute Grundstellung zum Erlernen.
+- **Stellungstyp, Alternative (ca. 2:20).** Laut Untertitel wird der vordere Fuß nach hinten gesetzt und der Winkel nach außen verschoben. Ein Einblendbild zeigt die Fußpositionen als Schema.
+- **Offene Stellung (ca. 2:40).** Laut Untertitel kann die offene Stellung das Schwanken des Körpers durch Wind verringern und die Stabilität erhöhen. Im Bild korrigiert die Trainerin den Arm des Schützen von vorn.
+- Zuordnung der Untertitel zu den Stellungstypen ist aus dem Kontext erschlossen, noch nicht bestätigt.
 - **Schwerpunkt in Füßen und Körper (ca. 7:30 bis 9:30).** Der Trainer hält die Rumpfmuskulatur angespannt und verlagert das Gewicht leicht nach vorn (laut Untertitel etwa 5 Grad). Im Bild stützt der Trainer den Schützen am Oberkörper; eine blaue Hilfslinie zeigt die Körperachse.
 - **Mittellinie zum Ziel (ca. 10:30).** Laut Untertitel verändern sich Schussgefühl, Druckrichtung und Pfeilgruppe als Folge der Stellung. Das Thema wird im Bild ohne Schütze erklärt.
 - Lücke: 8:00 bis 9:30 nur teilweise gesichtet; 11:00 bis 11:39 nicht ausgewertet.
