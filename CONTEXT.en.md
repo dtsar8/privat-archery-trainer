@@ -1,4 +1,4 @@
-# Project Context: archery-form-trainer 
+# Project Context: archery-form-trainer
 
 > Specification for generating documents (TEAM.md, IDEA.md, DECOMPOSITION.md, PLAN.md, README.md).
 > This file is the specification from which the project documents are produced.

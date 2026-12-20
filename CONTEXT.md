@@ -1,4 +1,4 @@
-# Projektkontext: archery-form-trainer 
+# Projektkontext: archery-form-trainer
 
 > Spezifikation zur Erstellung von Dokumenten (TEAM.md, IDEA.md, DECOMPOSITION.md, PLAN.md, README.md).
 > Diese Datei ist die Spezifikation, aus der die Projektdokumente erstellt werden.

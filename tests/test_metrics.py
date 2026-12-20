@@ -4,8 +4,6 @@ Covers: angle_3pts, bow_arm_angle, draw_elbow_proxy.
 KTP-P1: normal cases + edge case per function.
 """
 
-import math
-
 import pytest
 
 from archery_trainer.metrics import angle_3pts, bow_arm_angle, draw_elbow_proxy

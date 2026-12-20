@@ -3,7 +3,6 @@
 KTP-P1: no issue when value is in range, issue when out of range.
 """
 
-import pytest
 
 from archery_trainer.issues import evaluate_shot
 

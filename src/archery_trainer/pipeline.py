@@ -31,12 +31,12 @@ def _safe_compute_metrics(
     try:
         from . import metrics as metrics_module  # type: ignore
     except Exception:
-        # TODO: Implement archery_trainer.metrics and expose a compute_metrics function.
+        # Metrics module unavailable: no metrics are computed for this frame.
         return {}
 
     compute = getattr(metrics_module, "compute_metrics", None)
     if compute is None:
-        # TODO: Add compute_metrics(keypoints, targets=None) to metrics module.
+        # Metrics module does not expose compute_metrics: treat as no metrics.
         return {}
 
     try:
@@ -66,12 +66,12 @@ def _safe_detect_issues(
     try:
         from . import issues as issues_module  # type: ignore
     except Exception:
-        # TODO: Implement archery_trainer.issues and expose a detect_issues function.
+        # Issues module unavailable: no issues are reported for this frame.
         return []
 
     detect = getattr(issues_module, "detect_issues", None)
     if detect is None:
-        # TODO: Add detect_issues(metrics, targets=None) to issues module.
+        # Issues module does not expose detect_issues: treat as no issues.
         return []
 
     try:

@@ -13,7 +13,7 @@ Model reference (weights used in this project):
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 import numpy as np
 
@@ -271,8 +271,8 @@ class RTMPoseEstimator:
             raise ValueError("image_bgr must be an image array with shape (H, W, ...)")
 
         self._ensure_session()
-        assert self._session is not None
-        assert self._input_name is not None
+        if self._session is None or self._input_name is None:
+            raise RuntimeError("RTMPose session is not initialised")
 
         tensor, affine_params = self._preprocess(image_bgr, bbox)
         outputs = self._session.run(None, {self._input_name: tensor})

@@ -6,7 +6,7 @@ is defensive: missing keypoints or malformed issues do not crash the MVP.
 
 from __future__ import annotations
 
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any, Mapping, Sequence
 
 # Skeleton connections for the MVP keypoint subset.
 _SKELETON_CONNECTIONS: tuple[tuple[str, str], ...] = (

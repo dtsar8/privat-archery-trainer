@@ -6,7 +6,7 @@ samples, empty/corrupt history handling. Part 7 (Verlauf) of CONTEXT.md.
 
 import json
 import math
-from datetime import datetime, timezone
+from datetime import datetime
 
 import pytest
 
