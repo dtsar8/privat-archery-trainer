@@ -1,56 +1,61 @@
-# Идея проекта archery-form-trainer
+# Projektidee: archery-form-trainer
 
-> Спецификация проекта archery-form-trainer .
-> Источник: README репозитория.
+> Spezifikation des Projekts archery-form-trainer .
+> Quelle: README des Repositories.
 
-## Статус
+## Status
 
-Концепт (2026-12-14). Кода нет, бенчмарков нет, все пороги не калиброваны.
+Konzept (2026-12-14). Kein Code, keine Benchmarks, alle Schwellenwerte sind nicht kalibriert.
 
-## Цель
+## Ziel
 
-Проект разрабатывает специализированную локальную модель, которая помогает спортсмену выявлять недостатки собственной техники стрельбы из классического олимпийского рекурсивного лука. Модель обучается на данных, собранных камерами во время стрельбы: положение тела, головы, кистей, стоп и контур лица фиксируются по каждому выстрелу. Система показывает, в какой фазе выстрела и насколько отклоняется техника от эталона, описанного в учебных пособиях, и выводит замедленный повтор с контуром фактического и эталонного положения.
+Ein Programm, das einen Bogenschützen per Smartphone-Kamera (Seitenansicht, Stativ) aufnimmt,
+die Körperpose schätzt (MediaPipe Pose / RTMPose) und typische Formfehler
+anhand messbarer Größen ausgibt: Stand und Schulterausrichtung, Höhe der Bogen-Schulter
+(Höhe des Bogenarms), Zug-Ellenbogen relativ zur Pfeillinie, Anker-Konsistenz
+(Wiederholbarkeit über die Schüsse hinweg), Kopfposition sowie Verhalten bei Release/Follow-through.
+Für jeden Schuss liefert das Programm ein annotiertes Video/Skelett-Overlay
+und eine kurze Liste von Problemen (Ist vs. Zielbereich); außerdem gibt es einen Verlauf über die Schüsse.
+Die Verarbeitung erfolgt lokal, ohne Cloud.
 
-Модель не заменяет тренера и не выставляет спортивных оценок.
+## Funktionalität
 
-## Функциональность
+- **Aufnahme:** der Schuss wird von der Seite mit einer Smartphone-Kamera aufgenommen; das Telefon steht auf einem Stativ.
+- **Körperpose-Schätzung:** MediaPipe Pose / RTMPose.
+- **Diagnose:** Ausgabe typischer Formfehler anhand messbarer Größen.
+- **Ausgabe pro Schuss:** für jeden Schuss — ein annotiertes Overlay (Video/Skelett) plus eine kurze Problemliste (Ist vs. Zielbereich).
+- **Verlauf:** Ergebnisverlauf über die Schüsse.
 
-- **Захват:** стрелка снимается с фронта/стороны камеры (сторона); телефон стоит на стативе.
-- **Оценка позы тела:** MediaPipe Pose / RTMPose.
-- **Диагностика:** вывод типичных ошибок формы по измеримым величинам.
-- **Per-shot вывод:** для каждой стрелки — аннотированный overlay (видео/скелет) + короткий список issue (Ist vs. Zielbereich).
-- **Verlauf:** история результатов по стрелкам.
+## Geplanter Stack
 
-## Плановый стек
+- PC-MVP: MediaPipe Pose Tasks (33 Keypoints, Handgelenk statt Finger) auf bestehenden Aufnahmen;
+  Schüsse werden manuell markiert/zugeschnitten (keine automatische Schusssegmentierung).
+- MVP-Metriken: Bogenarm-Winkel (Winkel des Bogenarm-Ellenbogens) und Zug-Ellenbogen-Proxy.
+- Später: RTMPose über ONNX Runtime auf Android — Benchmark (Variante/FPS/Thermik noch nicht geprüft).
 
-- MVP на ПК: MediaPipe Pose Tasks (33 keypoints, Handgelenк вместо Finger) на существующих записях;
-  стрелки вручную отмечаются/обрезаются (без автоматической сегментации стрелок).
-- MVP-метрики: Bogenarm-Winkel (угол локтя брони) и Zug-Ellenbogen-Proxy (прокси локтя брони).
-- Позже: RTMPose через ONNX Runtime на Android — benchmark (вариант/FPS/термики пока не проверены).
+## MVP-Scope
 
-## MVP scope
+- PC: MediaPipe Pose Tasks, manuelle Schussmarkierung, lokale Verarbeitung ohne Cloud.
+- MVP-Metriken: Bogenarm-Winkel (Winkel des Bogenarm-Ellenbogens) und Zug-Ellenbogen-Proxy.
 
-- ПК: MediaPipe Pose Tasks, ручная маркировка стрелок, локальная обработка без облака.
-- MVP-метрики: Bogenarm-Winkel (угол локтя брони) и Zug-Ellenbogen-Proxy (прокси локтя брони).
+## Einschränkungen
 
-## Ограничения
+- 2D-Pose aus einer einzigen Ansicht: Tiefe ist fehleranfällig (z. B. die genaue Pfeillinie) — nur eine Annäherung.
+- Die Kamera muss ruhig stehen (Stativ, Seitenansicht); Licht und Hintergrund beeinflussen die Erkennung.
+- Kein Ersatz für das Urteil eines Trainers; Zielbereiche sind Anfangswerte und müssen mit eigenem Video/Trainer kalibriert werden.
+- Keine medizinische Beratung; bei Schmerzen das Training stoppen.
 
-- 2D-поза из одной Ansicht: глубинный ошибочный (например, точная линия стрелки) — только приближение.
-- Камера должна стоять (статив, Ansicht сбоку); свет и фон влияют на распознавание.
-- Нет замены для тренерского суждения; Zielbereiche — начальные значения, их калибровка с собственным видео/тренером.
-- Нет медицинского совета; при боли тренировку нужно остановить.
+## 2D-Proxys (nicht direkt messbar)
 
-## 2D-прокси (неоцениваемые)
-
-| Блок | Метрика | Типичный ошибка |
+| Bereich | Metrik | Typischer Fehler |
 |---|---|---|
-| Стойка | Видимая нога / линия плеч в плоскости изображения (приближение) | Изгнённая/извёрнутая поза только грубо оцениваема (ориентация ног не измерима по COCO-Pose) |
-| Бронвой рука | Высота плеча, угол локтя | Плеча высоко поднята (shrug), согнутый локоть брони |
-| Защитная рука | Высота локтя относительно линии анкера плеча в плоскости изображения (приближение) | Защитный локоть снижен или завышен относительно линии анкера |
-| Анкер | Позиция запястья/колена близко к подбору/лицу как прокси; разброс по стрелкам | Нестабильный анкер под подбором/лицом |
-| Голова | Наклон/стабильность головы в изображении | Голова на козырь, направление взгляда из Pose не измеримо |
-| Release / Follow-through | Грубое движение защитного локтя после распускания (пальец-выпад не измерим) | Локоть падает вниз/вперёд вместо вверх |
+| Stand | Sichtbare Fuß-/Schulterlinie in der Bildebene (Annäherung) | Offener/geschlossener Stand nur grob beurteilbar (Fußausrichtung ist mit COCO-Pose nicht messbar) |
+| Bogenarm | Schulterhöhe, Ellenbogenwinkel | Schulter hochgezogen (Shrug), gebeugter Bogenarm-Ellenbogen |
+| Zugarm | Ellenbogenhöhe relativ zur Schulter-Anker-Linie in der Bildebene (Annäherung) | Zug-Ellenbogen zu niedrig oder zu hoch relativ zur Ankerlinie |
+| Anker | Handgelenk-/Handposition nahe Kinn/Gesicht als Proxy; Streuung über die Schüsse | Instabiler Anker unter dem Kinn/am Gesicht |
+| Kopf | Kopfneigung/-stabilität im Bild | Kopf zum Visier geneigt; Blickrichtung ist aus der Pose nicht messbar |
+| Release / Follow-through | Grobe Bewegung des Zug-Ellenbogens nach dem Lösen (Finger-Release nicht messbar) | Ellenbogen fällt nach unten/vorne statt nach hinten/oben zu gehen |
 
-## Лицензия
+## Lizenz
 
 MIT.

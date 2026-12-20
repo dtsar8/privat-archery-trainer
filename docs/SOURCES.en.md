@@ -1,0 +1,72 @@
+# Sources
+
+German version: [SOURCES.md](SOURCES.md)
+
+This document lists all sources used by the project: for training, for validation and for
+reference. For each source it gives the title, the publisher or channel, the link, the terms
+of use and the actual role in the project. Video files and images of third parties are not
+included in the repository. Names of individual people are not given; the links allow the
+source to be checked.
+
+The status states the actual use as of the document date (2026-12-20). The entry "reference"
+means the material was read and its statements were taken into the metric definitions, but
+excerpts were not copied and not used as training data.
+
+## 1. Instructional material on archery technique
+
+| No. | Title | Publisher / channel | Link | Terms of use | Role in the project | Status |
+|---|---|---|---|---|---|---|
+| 1.1 | Recurve Form Series, episode 4: "Set Position: Stance and Posture" | Public coaching video from a recurve coaching channel | https://www.youtube.com/watch?v=wbiTcJg9zaU | Standard YouTube licence, no redistribution | Reference: stance rules (opening 10–15°, hips over feet, weight distribution 60/40, chest down) | Read; statements reflected in `docs/STANCE.md` and the stance metrics |
+| 1.2 | Fivics Technical, Kapitel 1: Haltung | Fivics Technical channel | https://www.youtube.com/watch?v=hikR4N_qfD4 | Standard YouTube licence | Reference: stance types (square, open) | Reviewed by chapter overview, not used for training |
+| 1.3 | How To Shoot A Recurve Bow – Olympic Archery Technique | Video material on Olympic recurve technique | https://www.youtube.com/watch?v=rDlLPWyKJwY | Standard YouTube licence | Reference: sequence of shot phases (stance, set-up, draw, anchor, expansion, release, follow-through) | Reviewed by chapter overview, not used for training |
+| 1.4 | Archery (article) | Wikipedia (English) | https://en.wikipedia.org/wiki/Archery | CC BY-SA 4.0 | Reference: neutral and open stance, description of modern form | Read, not used for training |
+| 1.5 | Archery in slow motion S01E05 | Slow-motion archery video series, YouTube channel | https://www.youtube.com/watch?v=Vea873hZ82A | Standard YouTube licence; local use for research | Training candidate: 421 frames, of which 43 (every tenth) carry automatic labels | Frames selected and automatically labelled (pseudo-labels); manual review not yet done |
+
+## 2. Images for validation and reference
+
+All images come from the open image catalogue Openverse and are kept in local storage. They are
+not included in the repository.
+
+| No. | Description | Source | Licence | Role in the project |
+|---|---|---|---|---|
+| 2.1 | Archer at the Olympic Games London 2012, recurve bow, full draw line | Flickr, ID 7791797448 | CC BY-NC-ND | Reference image for validating pose and metrics (bow-arm elbow angle 151.4°) |
+| 2.2 | Archer full length, traditional bow, side view | Flickr, ID 2284364148 | CC BY-NC-SA | Pose validation |
+| 2.3 | Archers in a park, two images (one from behind, one with a child in frame) | Flickr, IDs 4753078608, 4753078598 | CC BY-SA | Robustness validation |
+| 2.4 | Archer with recurve bow, photo from 2018 (holds a bundle of arrows in frame, not shooting) | Wikimedia Commons | CC BY-SA | Detection check only; metrics for this image are not interpreted |
+
+Exact IDs and download dates are kept in the local register and match this list.
+
+## 3. Pose model weights
+
+| No. | Model | Origin | Licence (per upstream) | Role in the project |
+|---|---|---|---|---|
+| 3.1 | MediaPipe Pose Landmarker (`pose_landmarker_full`, `pose_landmarker_lite`) | Google, package `mediapipe` 0.10.30 | Apache-2.0 | Baseline for pose estimation, 33 points |
+| 3.2 | RTMPose-M, ONNX, COCO-17 | Repository `bukuroo/RTMPose-ONNX` on Hugging Face, original model from MMPose | Apache-2.0 (MMPose) | RTMPose backend in `src/archery_trainer/rtmpose.py`, validation on the reference image |
+| 3.3 | RTMW-x-L whole-body (COCO-WholeBody, 133 points) | OpenMMLab via the package `rtmlib` | Apache-2.0 (MMPose) | Automatic annotation of body, face and hands for training candidates |
+| 3.4 | YOLOX-M (person detector) | OpenMMLab via the package `rtmlib` | Apache-2.0 | Person detection in frames for annotation |
+
+Licences are given per upstream source and must be checked again before a trained model is
+published.
+
+## 4. Software dependencies
+
+| Package | Purpose | Licence |
+|---|---|---|
+| OpenCV (`opencv-python`) | Reading video, drawing | Apache-2.0 |
+| NumPy | Computation | BSD-3-Clause |
+| ONNX Runtime | RTMPose inference | MIT |
+| yt-dlp | Downloading videos for research | Unlicense |
+| rtmlib | Wrapper for OpenMMLab weights | Apache-2.0 |
+| pytest | Tests | MIT |
+
+## 5. Reviewed but unused sources
+
+Manufacturers of bows and arrows (catalogue pages, tuning guides, video channels). They were
+reviewed but not used, because they mainly describe equipment and do not describe shot phases.
+
+## 6. Rules for maintaining the list
+
+- Every new source is added before it is downloaded or used.
+- A source without clear terms of use is not used for training.
+- Videos and images that prohibit commercial or derivative use serve validation only and are
+  not used to train a published model.

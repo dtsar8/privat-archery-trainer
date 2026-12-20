@@ -1,14 +1,14 @@
-# DECOMPOSITION — Деление идеи на части
+# DECOMPOSITION — Aufteilung der Idee in Teile
 
-Деление идеи на 8 частей, их подзадачи и способы реализации (данные из раздела 3.1 CONTEXT).
+Aufteilung der Idee in 8 Teile, deren Teilaufgaben und Umsetzungsansätze (Daten aus Abschnitt 3.1 CONTEXT).
 
-| № | Часть | Подзадачи | Способы реализации |
+| Nr. | Teil | Teilaufgaben | Umsetzungsansätze |
 |---|---|---|---|
-| 1 | Контракт и требования | 1.1 Сбор/фиксация требований из README; 1.2 Определение MVP scope (ПК, MediaPipe Pose Tasks, стрелки вручную); 1.3 Фиксация ограничений (2D-прокси, без облака, MIT) | Документы (requirements.md, LIMITS.md), ADR; direktor утверждает |
-| 2 | Камера и захват | 2.1 Capture: сторона, смартфон на стативе; 2.2 Ручная маркировка/обрезка стрелок (без авто-сегментации); 2.3 Хранение локально, без облака | OpenCV/ffmpeg, UI меток, локальные файлы |
-| 3 | Pose estimation | 3.1 MediaPipe Pose Tasks (33 keypoints, Handgelenк вместо пальцев); 3.2 Извлечение keypoints (плечо, локоть, запястье, голова); 3.3 MVP-метрики: Bogenarm-Winkel, Zug-Ellenbogen-Proxy | Python mediapipe, numpy, стабы в тестах |
-| 4 | Метрики и диагностика | 4.1 Стойка и ориентация плеч; 4.2 Высота плеча брони, угол локтя (shrug, gebeugter arm); 4.3 Локоть брони относительно линии брони; 4.4 Консистентность анкера (запястье/колено, разброс по стрелкам); 4.5 Позиция головы; 4.6 Release/follow-through | Геометрия по keypoints, 2D-прокси |
-| 5 | Диагностика ошибок | 5.1 Правило генерации issue (Ist vs Zielbereich); 5.2 Per-shot issue list | Конфиг целей (начальные, не калиброваны) |
-| 6 | Визуализация | 6.1 Аннотированный overlay (видео/скелет) на стрелке | MediaPipe overlay, cv2/ffmpeg |
-| 7 | Verlauf | 7.1 История по стрелкам (хранение результатов) | JSON/CSV |
-| 8 | Платформа и эксплуатация | 8.1 Локальная обработка без сети; 8.2 Позже: RTMPose через ONNX Runtime на Android (benchmark); 8.3 Приватность/согласие, статив вне линии стрелок | Позже |
+| 1 | Vertrag und Anforderungen | 1.1 Anforderungen aus dem README sammeln/festhalten; 1.2 MVP-Scope definieren (PC, MediaPipe Pose Tasks, Schüsse manuell); 1.3 Einschränkungen festhalten (2D-Proxys, ohne Cloud, MIT) | Dokumente (requirements.md, LIMITS.md), ADR; Direktor gibt frei |
+| 2 | Kamera und Aufnahme | 2.1 Aufnahme: Seitenansicht, Smartphone auf Stativ; 2.2 Manuelle Markierung/Zuschneiden der Schüsse (keine Auto-Segmentierung); 2.3 Lokale Speicherung, ohne Cloud | OpenCV/ffmpeg, Markierungs-UI, lokale Dateien |
+| 3 | Pose-Schätzung | 3.1 MediaPipe Pose Tasks (33 Keypoints, Handgelenk statt Finger); 3.2 Keypoint-Extraktion (Schulter, Ellenbogen, Handgelenk, Kopf); 3.3 MVP-Metriken: Bogenarm-Winkel, Zug-Ellenbogen-Proxy | Python mediapipe, numpy, Stubs in Tests |
+| 4 | Metriken und Diagnose | 4.1 Stand und Schulterausrichtung; 4.2 Höhe der Bogen-Schulter, Ellenbogenwinkel (Shrug, gebeugter Arm); 4.3 Zug-Ellenbogen relativ zur Bogenarm-Linie; 4.4 Anker-Konsistenz (Handgelenk/Hand, Streuung über die Schüsse); 4.5 Kopfposition; 4.6 Release/Follow-through | Geometrie über Keypoints, 2D-Proxys |
+| 5 | Fehlerdiagnose | 5.1 Regel zur Erzeugung von Problemen (Ist vs. Zielbereich); 5.2 Problemliste pro Schuss | Ziel-Konfiguration (initial, nicht kalibriert) |
+| 6 | Visualisierung | 6.1 Annotiertes Overlay (Video/Skelett) pro Schuss | MediaPipe-Overlay, cv2/ffmpeg |
+| 7 | Verlauf | 7.1 Verlauf über die Schüsse (Ergebnisspeicherung) | JSON/CSV |
+| 8 | Plattform und Betrieb | 8.1 Lokale Verarbeitung ohne Netzwerk; 8.2 Später: RTMPose über ONNX Runtime auf Android (Benchmark); 8.3 Datenschutz/Einwilligung, Stativ außerhalb der Schusslinie | Später |

@@ -1,25 +1,25 @@
-# Команда разработчиков (archery-form-trainer)
+# Entwicklungsteam (archery-form-trainer)
 
-Команда разработчиков проекта archery-form-trainer организована по ролям. Каждая роль отвечает за свою зону: процессы и планирование, проектирование и архитектура, тайминг и оценку объёмов, определение scope и управление рисками, контрольные токи и приёмку, а также проверку содержания документов.
+Das Entwicklungsteam des Projekts archery-form-trainer ist nach Rollen organisiert. Jede Rolle ist für ihren eigenen Bereich verantwortlich: Prozesse und Planung, Design und Architektur, Zeitplanung und Aufwandsschätzung, Scope-Definition und Risikomanagement, Kontrollpunkte und Abnahme sowie die inhaltliche Prüfung von Dokumenten.
 
-## Команда
+## Team
 
-| Роль | Ответственность |
+| Rolle | Verantwortung |
 | --- | --- |
-| HR | координация команды, ведение процессов и SDLC, организация митигейов |
-| Tehlid | дизайн, архитектура, подходы реализации, ADR |
-| Timlid | тайминг, оценка объёмов, расписание |
-| direktor | определение scope, управление рисками, финальное утверждение |
-| kontrolq | контрольные токи (KTP), пороги покрытия, тесты, приёмка |
-| soderlimo zapolneniq | проверка контента |
+| HR | Teamkoordination, Prozess- und SDLC-Führung, Organisation von Maßnahmen |
+| Tehlid | Design, Architektur, Umsetzungsansätze, ADR |
+| Timlid | Zeitplanung, Aufwandsschätzung, Zeitplan |
+| direktor | Scope-Definition, Risikomanagement, finale Freigabe |
+| kontrolq | Kontrollpunkte (KTP), Coverage-Schwellenwerte, Tests, Abnahme |
+| soderlimo zapolneniq | Inhaltsprüfung |
 
-## Распределение по ролям
+## Rollenverteilung
 
-Каждая роль отвечает за свою зону ответственности:
+Jede Rolle ist für ihren eigenen Verantwortungsbereich zuständig:
 
-- **HR** — отвечает за порядок работы команды: формирует и поддерживает процессы, ведёт SDLC и организует митигейы.
-- **Tehlid** — отвечает за дизайн системы, архитектуру, выбор способов реализации и подготовку ADR.
-- **Timlid** — отвечает за тайминг, оценку объёмов работ и построение расписания.
-- **direktor** — отвечает за определение scope проекта, управление рисками и вынесение финального решения.
-- **kontrolq** — отвечает за контрольные токи (KTP), установление порогов покрытия, подготовку тестов и определение условий приёмки.
-- **soderlimo zapolneniq** — отвечает за проверку содержания документов (README, требования, план) на соответствие идее проекта.
+- **HR** — verantwortlich für die geordnete Arbeit des Teams: definiert und pflegt Prozesse, führt den SDLC und organisiert Maßnahmen.
+- **Tehlid** — verantwortlich für Systemdesign, Architektur, Auswahl der Umsetzungsansätze und Erstellung von ADRs.
+- **Timlid** — verantwortlich für Zeitplanung, Aufwandsschätzung und Zeitplanerstellung.
+- **direktor** — verantwortlich für die Definition des Projekt-Scopes, Risikomanagement und die finale Entscheidung.
+- **kontrolq** — verantwortlich für Kontrollpunkte (KTP), Festlegung von Coverage-Schwellenwerten, Testvorbereitung und Definition der Abnahmekriterien.
+- **soderlimo zapolneniq** — verantwortlich für die inhaltliche Prüfung von Dokumenten (README, Anforderungen, Plan) auf Übereinstimmung mit der Projektidee.

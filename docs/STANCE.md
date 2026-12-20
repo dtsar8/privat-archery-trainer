@@ -1,87 +1,87 @@
-# STANCE — стойка (stance) в MVP
+# STANCE — Stand (stance) im MVP
 
-> Статус: MVP, некалиброванные стартовые диапазоны. Все пороги ниже —
-> стартовые значения до калибровки по собственному видео и с тренером.
+English version: [STANCE.en.md](STANCE.en.md)
 
-## Источники
+> Status: MVP, unkalibrierte Startbereiche. Alle Schwellenwerte unten sind
+> Startwerte vor der Kalibrierung mit eigenen Aufnahmen und einem Trainer.
 
-- ***Recurve Form Series*, episode 4 (public coaching video) «Set Position: Stance and
-  Posture»** (глава про стойку):
-  - открытая стойка (open stance): ступни развёрнуты примерно на 10–15°
-    к линии цели;
-  - ступни — чуть шире плеч;
-  - таз над ступнями («hips over feet»): не разворачивать таз к цели;
-  - вес: ~60% на подушечках стоп / 40% на пятки — достигается осанкой
-    (грудь вниз, таз слегка подкручен), а не наклоном корпуса;
-  - центр давления между стопами влево-вправо распределён 50/50.
-- **Wikipedia, «Modern form»**: нейтральная стойка, ступни примерно на
-  ширине плеч.
+## Quellen
 
-## Что меряем
+- ***Recurve Form Series*, Episode 4 (öffentliches Coaching-Video) „Set Position: Stance and
+  Posture“** (Kapitel zum Stand):
+  - offener Stand (open stance): Füße etwa 10–15° zur Ziellinie geöffnet;
+  - Füße etwas breiter als die Schultern;
+  - Becken über den Füßen („hips over feet“): das Becken nicht zum Ziel drehen;
+  - Gewicht: etwa 60 % auf den Fußballen / 40 % auf den Fersen — wird durch die
+    Haltung erreicht (Brust nach unten, Becken leicht eingerollt), nicht durch Neigen des Körpers;
+  - Druckmittelpunkt zwischen den Füßen links–rechts gleichmäßig verteilt (50/50).
+- **Wikipedia, „Modern form“**: neutraler Stand, Füße etwa schulterbreit.
 
-Только 2D-прокси по ключевым точкам позы (MediaPipe, полный кадр). Точки
-лодыжек/пяток/носков добавлены в `REQUIRED_KEYPOINTS`
+## Was gemessen wird
+
+Nur 2D-Proxies auf Basis der Schlüsselpunkte der Pose (MediaPipe, Vollbild). Die Punkte
+für Knöchel, Fersen und Fußspitzen sind in `REQUIRED_KEYPOINTS` aufgenommen
 (`left_ankle`/`right_ankle`, `left_heel`/`right_heel`,
-`left_foot_index`/`right_foot_index`); сейчас метрики используют лодыжки.
+`left_foot_index`/`right_foot_index`); derzeit verwenden die Metriken die Knöchel.
 
-Длина корпуса (torso length) = расстояние между серединами плеч и бёдер.
+Rumpflänge (torso length) = Abstand zwischen den Schultermitten und den Hüftmitten.
 
-- **`stance_width_ratio`** = расстояние между лодыжками / длина корпуса.
-  Безразмерная 2D-прокси ширины стойки («ступни чуть шире плеч» /
-  «примерно на ширине плеч» — но в боковой проекции и через torso-length
-  нормировку, а не через ширину плеч напрямую).
-- **`com_offset_ratio`** = `(hip_mid_x − ankle_mid_x) / torso_length`,
-  где `hip_mid` — середина бёдер, `ankle_mid` — середина лодыжек.
-  Прокси положения таза над ступнями в координатах изображения (+x —
-  вправо в кадре). Направление цели в изображении не фиксировано
-  (зависит от стороны камеры/зеркалирования), поэтому знак — это знак в
-  осях изображения, а не честное «к цели / от цели».
+- **`stance_width_ratio`** = Abstand zwischen den Knöcheln / Rumpflänge.
+  Dimensionsloser 2D-Proxy der Standbreite („Füße etwas breiter als die Schultern“ /
+  „etwa schulterbreit“ — aber in der Seitenprojektion und mit Normierung über die
+  Rumpflänge, nicht direkt über die Schulterbreite).
+- **`com_offset_ratio`** = `(hip_mid_x − ankle_mid_x) / torso_length`, wobei `hip_mid`
+  die Mitte der Hüften und `ankle_mid` die Mitte der Knöchel ist. Proxy für die
+  Position des Beckens über den Füßen in Bildkoordinaten (+x — rechts im Bild). Die
+  Richtung zum Ziel ist im Bild nicht festgelegt (abhängig von der Kameraseite bzw.
+  Spiegelung), daher ist das Vorzeichen ein Vorzeichen in Bildachsen und keine
+  verlässliche Aussage „zum Ziel / vom Ziel weg“.
 - **`support_position_ratio`** = `(hip_mid_x − min(ankleL_x, ankleR_x)) /
-  (max(ankleL_x, ankleR_x) − min(ankleL_x, ankleR_x))` — положение середины
-  таза внутри пролёта между лодыжками по x в кадре (0.5 — строго
-  посередине, 0/1 — над одной из лодыжек). Некалиброванный целевой
-  диапазон 0.25…0.75 (`issues.DEFAULT_TARGETS`); замер на эталонном олимпийском фото (London 2012) ≈ 0.59
-  (hip_mid_x 0.333, лодыжки 0.246…0.394: (0.333−0.246)/0.148 ≈ 0.588).
+  (max(ankleL_x, ankleR_x) − min(ankleL_x, ankleR_x))` — Lage der Beckenmitte innerhalb
+  der Spanne zwischen den Knöcheln in x (0,5 — genau mittig, 0/1 — über einem der
+  Knöchel). Unkalibrierter Zielbereich 0,25…0,75 (`issues.DEFAULT_TARGETS`); Messung
+  an einem Referenzfoto der Olympischen Spiele (London 2012) ≈ 0,59
+  (hip_mid_x 0,333, Knöchel 0,246…0,394: (0,333−0,246)/0,148 ≈ 0,588).
 
-На оверлее (`overlay.draw_overlay`) теперь рисуются ноги целиком
-(hip→knee→ankle, колени — `left_knee`/`right_knee` из MediaPipe 25/26) и
-ступни (heel→foot_index, ankle→foot_index), линия опоры между лодыжками
-(пурпурная/magenta), вертикаль от hip_mid вниз до уровня лодыжек
-(оранжевая) и красная точка центра масс (hip_mid). Точки с
-`visibility < 0.5` не рисуются и не соединяются; если точек нет, линия
-опоры/ЦМ просто пропускается.
+Auf dem Overlay (`overlay.draw_overlay`) werden jetzt die Beine vollständig gezeichnet
+(Hüfte→Knie→Knöchel, Knie — `left_knee`/`right_knee` aus MediaPipe 25/26) und die
+Füße (Ferse→Fußspitze, Knöchel→Fußspitze), die Stützlinie zwischen den Knöcheln
+(purpur/magenta), die Lotlinie von hip_mid nach unten bis zur Höhe der Knöchel (orange)
+und ein roter Punkt für den Schwerpunkt (hip_mid). Punkte mit `visibility < 0.5`
+werden nicht gezeichnet und nicht verbunden; fehlen Punkte, entfallen Stützlinie und
+Schwerpunkt.
 
-## Целевые диапазоны и их происхождение
+## Zielbereiche und ihre Herkunft
 
-Диапазоны в `issues.DEFAULT_TARGETS` (некалиброванные стартовые):
+Bereiche in `issues.DEFAULT_TARGETS` (unkalibrierte Startwerte):
 
-| Метрика | Диапазон | Происхождение |
+| Metrik | Bereich | Herkunft |
 | --- | --- | --- |
-| `stance_width_ratio` | 0.55 … 0.95 | замеры на полных кадрах (`pose_landmarker_full`): ≈0.74–0.75 |
-| `com_offset_ratio` | −0.20 … +0.20 | замеры: hip_mid_x − ankle_mid_x ≈ −0.07..+0.06 длины корпуса |
+| `stance_width_ratio` | 0,55 … 0,95 | Messungen an Vollbildern (`pose_landmarker_full`): ≈0,74–0,75 |
+| `com_offset_ratio` | −0,20 … +0,20 | Messungen: hip_mid_x − ankle_mid_x ≈ −0,07..+0,06 Rumpflängen |
 
-Фактические замеры (стрелки kibo и english, полные кадры):
+Tatsächliche Messungen (Aufnahmen „kibo“ und „english“, Vollbilder):
 
-- kibo: `stance_width_ratio ≈ 0.74`, `com_offset_ratio ≈ +0.06`;
-- english: `stance_width_ratio ≈ 0.75`, `com_offset_ratio ≈ −0.07`.
+- kibo: `stance_width_ratio ≈ 0,74`, `com_offset_ratio ≈ +0,06`;
+- english: `stance_width_ratio ≈ 0,75`, `com_offset_ratio ≈ −0,07`.
 
-Диапазоны намеренно шире замеров и не откалиброваны: это стартовые
-ориентиры, а не норма.
+Die Bereiche sind bewusst weiter als die Messungen und nicht kalibriert: Sie sind
+Richtwerte, keine Norm.
 
-## Ограничения (чего в MVP нет)
+## Einschränkungen (was im MVP fehlt)
 
-- **Угол раскрытия 10–15° вокруг вертикальной оси не измеряется.**
-  Разворот ступней/таза к линии цели — это поворот вокруг вертикали;
-  в 2D-боковой проекции он не виден (форшортинг, ступни/таз выглядят
-  иначе, чем есть в 3D). Отложен до 3D или второй камеры.
-- **Распределение веса 60/40 (подушечки/пятки) позой не измеряется.**
-  Для него нужны точки пяток и носков (`left_heel`/`right_heel`,
-  `left_foot_index`/`right_foot_index` — уже собираются) плюс известное
-  направление цели в изображении и ещё умение отделять центр давления от
-  проекции таза. Пока вместо этого — только прокси `com_offset_ratio`
-  (таз над ступнями по x в кадре).
-- **Центр давления 50/50 между стопами влево-вправо** в боковой проекции
-  также не измеряется (лево/право стопы — глубина кадра).
-- **Все пороги некалиброванные.** Одна боковая камера, 2D-прокси,
-  зависимость от ракурса, положения камеры и качества ключевых точек
-  (низкая `visibility` лодыжек → метрики пропускаются в `compute_metrics`).
+- **Der Öffnungswinkel von 10–15° um die vertikale Achse wird nicht gemessen.**
+  Die Drehung von Füßen/Becken zur Ziellinie ist eine Drehung um die Vertikale; in der
+  2D-Seitenprojektion ist sie nicht sichtbar (Verkürzung, Füße/Becken sehen anders aus
+  als in 3D). Aufgeschoben bis 3D oder zweite Kamera.
+- **Die Gewichtsverteilung 60/40 (Fußballen/Fersen) wird über die Haltung nicht gemessen.**
+  Dafür werden Punkte für Fersen und Fußspitzen benötigt (`left_heel`/`right_heel`,
+  `left_foot_index`/`right_foot_index` — werden bereits erfasst), zusätzlich die bekannte
+  Zielrichtung im Bild und die Fähigkeit, den Druckmittelpunkt vom Projektionspunkt des
+  Beckens zu trennen. Bis dahin dient nur der Proxy `com_offset_ratio`
+  (Becken über den Füßen in x im Bild).
+- **Der Druckmittelpunkt 50/50 zwischen den Füßen links–rechts** wird in der
+  Seitenprojektion ebenfalls nicht gemessen (links/rechts der Füße ist Bildtiefe).
+- **Alle Schwellenwerte sind unkalibriert.** Eine Seitenkamera, 2D-Proxies, Abhängigkeit
+  vom Blickwinkel, der Kameraposition und der Qualität der Schlüsselpunkte (niedrige
+  `visibility` der Knöchel → Metriken werden in `compute_metrics` übersprungen).

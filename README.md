@@ -59,7 +59,7 @@ Alle Quellen für Training, Validierung und Referenz (Titel, Links, Nutzungsbedi
 - [`IDEA.md`](IDEA.md) — Konzept.
 - [`docs/SOURCES.md`](docs/SOURCES.md) — Quellen.
 - [`docs/STANCE.md`](docs/STANCE.md) — Standmetriken.
-- [`docs/LIMITS.de.md`](docs/LIMITS.de.md) — Einschränkungen.
+- [`docs/LIMITS.md`](docs/LIMITS.de.md) — Einschränkungen.
 - [`docs/adr/`](docs/adr/) — Architekturentscheidungen.
 - [`PLAN.md`](PLAN.md), [`DECOMPOSITION.md`](DECOMPOSITION.md), [`TEAM.md`](TEAM.md) — Plan, Zerlegung, Rollen.
 

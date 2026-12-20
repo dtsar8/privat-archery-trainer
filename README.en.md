@@ -59,7 +59,7 @@ All sources used for training, validation and reference (titles, links, terms of
 - [`IDEA.md`](IDEA.md) — concept.
 - [`docs/SOURCES.md`](docs/SOURCES.md) — sources.
 - [`docs/STANCE.md`](docs/STANCE.md) — stance metrics.
-- [`docs/LIMITS.md`](docs/LIMITS.md) — limitations.
+- [`docs/LIMITS.en.md`](docs/LIMITS.en.md) — limitations.
 - [`docs/adr/`](docs/adr/) — architecture decisions.
 - [`PLAN.md`](PLAN.md), [`DECOMPOSITION.md`](DECOMPOSITION.md), [`TEAM.md`](TEAM.md) — plan, decomposition, roles.
 

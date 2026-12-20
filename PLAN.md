@@ -1,47 +1,47 @@
-# PLAN — План реализации (SDLC)
+# PLAN — Umsetzungsplan (SDLC)
 
-> Спецификация проекта archery-form-trainer. Источник требований: `/DATA/ARCHERY/CONTEXT.md`.
+> Projektspezifikation für archery-form-trainer. Anforderungsquelle: `CONTEXT.md`.
 
-## Фазы SDLC
+## SDLC-Phasen
 
-1. **Инициация** — зафиксирование требований, согласование scope (MVP: ПК, MediaPipe Pose Tasks, ручные стрелки, без облака, MIT).
-2. **Анализ** — риски, некалиброванные пороги целей, ограничения 2D-прокси, список 2D-прокси (Stand, Bogenarm, Zugarm, Anker, Kopf, Release/Follow-through).
-3. **Проектирование** — ADR (стек, MVP на ПК, MediaPipe Pose Tasks, ручные стрелки, без облака), архитектура pipeline захват → pose → метрики → диагностика → визуализация → верификация по стрелкам.
-4. **Реализация** — реализация частей (контракт, камера/захват, pose estimation, метрики/диагностика, issue list, overlay, верификация по стрелкам, платформа), с unit-тестами и покрытием порогов.
-5. **Тестирование** — unit / integration / e2e зелёные; sign-off контролирующей стороны.
-6. **Развертывание** — MVP на ПК (локальная обработка, без сети).
-7. **Поддержка** — позже: benchmark RTMPose через ONNX Runtime на Android; правка целевых порогов/правил после калибровки с видео/Coach.
+1. **Initiierung** — Anforderungen festhalten, Scope abstimmen (MVP: Desktop-PC, MediaPipe Pose Tasks, manuelle Pfeile, keine Cloud, MIT).
+2. **Analyse** — Risiken, unkalibrierte Zielschwellen, Einschränkungen der 2D-Proxys, Liste der 2D-Proxys (Stand, Bogenarm, Zugarm, Anker, Kopf, Release/Follow-through).
+3. **Entwurf** — ADR (Stack, PC-MVP, MediaPipe Pose Tasks, manuelle Pfeile, keine Cloud), Pipeline-Architektur: Aufnahme → Pose → Metriken → Diagnose → Visualisierung → Verifikation pro Pfeil.
+4. **Implementierung** — Umsetzung der Teile (Vertrag, Kamera/Aufnahme, Pose-Schätzung, Metriken/Diagnose, Fehlerliste, Overlay, Verifikation pro Pfeil, Plattform), mit Unit-Tests und Schwellenabdeckung.
+5. **Test** — Unit / Integration / E2E grün; Sign-off durch die kontrollierende Seite.
+6. **Bereitstellung** — PC-MVP (lokale Verarbeitung, kein Netzwerk).
+7. **Betrieb/Support** — später: RTMPose-Benchmark über ONNX Runtime auf Android; Anpassung der Zielschwellen/Regeln nach Kalibrierung mit Video/Coach.
 
-## Контрольные токи (KTP)
+## Kontrollpunkte (KTP)
 
-- **KTP-0 (Инициация):** требования зафиксированы, scope согласован (direktor, soderlimo).
-- **KTP-1 (Анализ):** риски, некалиброванные пороги, 2D-прокси задокументированы (kontrolq).
-- **KTP-2 (Проектирование):** ADR утверждён (стек, MVP на ПК, MediaPipe Pose Tasks, ручные стрелки, без облака).
-- **KTP-P1 … KTP-P8 (Реализация):** реализация части + unit-тесты, покрытие ≥ пороги.
-  - KTP-P1 — Часть 1: контракт и требования (requirements, scope MVP).
-  - KTP-P2 — Часть 2: камера и захват (сторона, статив, ручная маркировка/обрезка, локальное хранение).
-  - KTP-P3 — Часть 3: оценка позы (MediaPipe Pose Tasks, 33 keypoints, Handgelenк вместо Finger).
-  - KTP-P4 — Часть 4: метрики и диагностика (геометрия по keypoints, 2D-прокси: Stand, Bogenarm, Zugarm, Anker, Kopf, Release/Follow-through).
-  - KTP-P5 — Часть 5: диагностика ошибок (issue list, правила Ist vs. цель).
-  - KTP-P6 — Часть 6: визуализация (аннотированный overlay на стрелке).
-  - KTP-P7 — Часть 7: верификация по стрелкам (история результатов, хранение JSON/CSV).
-  - KTP-P8 — Часть 8: платформа и эксплуатация (локальная обработка без сети).
-- **KTP-TEST (Тестирование):** unit/integration/e2e зелёные; sign-off kontrolq (пороги покрытия).
-- **KTP-DEPLOY (Развертывание):** MVP на ПК.
-- **KTP-ANDROID (Поддержка):** позже — RTMPose benchmark на Android (ONNX Runtime, FPS, термика; без верификации на текущем этапе).
+- **KTP-0 (Initiierung):** Anforderungen festgehalten, Scope abgestimmt (direktor, soderlimo).
+- **KTP-1 (Analyse):** Risiken, unkalibrierte Schwellen, 2D-Proxys dokumentiert (kontrolq).
+- **KTP-2 (Entwurf):** ADR genehmigt (Stack, PC-MVP, MediaPipe Pose Tasks, manuelle Pfeile, keine Cloud).
+- **KTP-P1 … KTP-P8 (Implementierung):** Teil umgesetzt + Unit-Tests, Abdeckung ≥ Schwellen.
+  - KTP-P1 — Teil 1: Vertrag und Anforderungen (Anforderungen, MVP-Scope).
+  - KTP-P2 — Teil 2: Kamera und Aufnahme (Seitenansicht, Stativ, manuelle Markierung/Zuschnitt, lokale Speicherung).
+  - KTP-P3 — Teil 3: Pose-Schätzung (MediaPipe Pose Tasks, 33 Keypoints, Handgelenk statt Finger).
+  - KTP-P4 — Teil 4: Metriken und Diagnose (Geometrie aus Keypoints, 2D-Proxys: Stand, Bogenarm, Zugarm, Anker, Kopf, Release/Follow-through).
+  - KTP-P5 — Teil 5: Fehlerdiagnose (Fehlerliste, Regeln Ist vs. Ziel).
+  - KTP-P6 — Teil 6: Visualisierung (annotiertes Overlay auf dem Schuss).
+  - KTP-P7 — Teil 7: Verifikation pro Pfeil (Ergebnisverlauf, JSON/CSV-Speicherung).
+  - KTP-P8 — Teil 8: Plattform und Betrieb (lokale Verarbeitung, kein Netzwerk).
+- **KTP-TEST (Test):** Unit/Integration/E2E grün; Sign-off durch kontrolq (Abdeckungsschwellen).
+- **KTP-DEPLOY (Bereitstellung):** PC-MVP.
+- **KTP-ANDROID (Support):** später — RTMPose-Benchmark auf Android (ONNX Runtime, FPS, Thermik; keine Verifikation in der aktuellen Phase).
 
-## Тесты для покрытия
+## Tests für die Abdeckung
 
-### Уровни
+### Ebenen
 
-- **Unit (pytest, синтетические keypoints):**
-  - геометрия метрик (часть 4.x): Bogenarm-Winkel, Zug-Ellenbог-Proxy, а также проверка остальных прокси (Stand, Anker, Kopf, Release/Follow-through);
-  - issue list (часть 5.x): правила генерации ошибок, Ist vs. цель.
-  - overlay (часть 6.x): отрисовка аннотированного скелета/видео на стрелке.
-- **Integration (stub MediaPipe):** pipeline захват → pose → метрики на синтетических keypoints, без реального MediaPipe.
-- **E2E (синтетический видео/кадры):** полный цикл на стрелке → аннотированный вывод + issue list.
+- **Unit (pytest, synthetische Keypoints):**
+  - Metrik-Geometrie (Teil 4.x): Bogenarm-Winkel, Zugellenbogen-Proxy sowie Prüfung der übrigen Proxys (Stand, Anker, Kopf, Release/Follow-through);
+  - Fehlerliste (Teil 5.x): Regeln zur Fehlererzeugung, Ist vs. Ziel.
+  - Overlay (Teil 6.x): Rendering des annotierten Skeletts/Videos auf dem Schuss.
+- **Integration (Stub MediaPipe):** Pipeline Aufnahme → Pose → Metriken auf synthetischen Keypoints, ohne echtes MediaPipe.
+- **E2E (synthetisches Video/Frames):** vollständiger Zyklus an einem Schuss → annotierte Ausgabe + Fehlerliste.
 
-### Целевые пороги покрытия
+### Ziel-Abdeckungsschwellen
 
-- core logic (метрики, issue rules): ≥ 80%;
-- glue/pipeline (пайплайн, захват, интеграция): ≥ 60%.
+- Kernlogik (Metriken, Fehlerregeln): ≥ 80 %;
+- Glue/Pipeline (Pipeline, Aufnahme, Integration): ≥ 60 %.

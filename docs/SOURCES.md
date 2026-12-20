@@ -1,60 +1,74 @@
-# Источники
+# Quellen
 
-Документ перечисляет все источники, использованные проектом: для обучения, для проверки и для справки. Для каждого источника указаны название, издатель или канал, ссылка, условия использования и фактическая роль в проекте. Видеофайлы и изображения сторонних авторов не включаются в репозиторий. Имена отдельных людей не указываются; ссылки позволяют проверить источник.
+English version: [SOURCES.en.md](SOURCES.en.md)
 
-Статус указывает на фактическое использование на дату документа (2026-12-20). Строки «справка» означают, что материал прочитан и его положения учтены в определениях метрик, но фрагменты не копировались и не использовались как обучающие данные.
+Dieses Dokument listet alle Quellen, die das Projekt verwendet: für das Training, für die
+Prüfung und als Referenz. Für jede Quelle sind Titel, Herausgeber bzw. Kanal, Link,
+Nutzungsbedingungen und die tatsächliche Rolle im Projekt angegeben. Videodateien und
+Bilder Dritter sind nicht im Repository enthalten. Namen einzelner Personen werden nicht
+genannt; die Links ermöglichen die Prüfung der Quelle.
 
-## 1. Учебные материалы о технике стрельбы
+Der Status gibt die tatsächliche Nutzung zum Stichtag des Dokuments an (2026-12-20). Die
+Angabe „Referenz“ bedeutet, dass das Material gelesen wurde und seine Aussagen in die
+Metrikdefinitionen eingeflossen sind, Ausschnitte aber nicht kopiert und nicht als
+Trainingsdaten verwendet wurden.
 
-| № | Название | Издатель / канал | Ссылка | Условия использования | Роль в проекте | Статус |
+## 1. Lehrmaterial zur Schießtechnik
+
+| Nr. | Titel | Herausgeber / Kanal | Link | Nutzungsbedingungen | Rolle im Projekt | Status |
 |---|---|---|---|---|---|---|
-| 1.1 | Recurve Form Series, эпизод 4: «Set Position: Stance and Posture» | Личный канал тренера по стрельбе из рекурсивного лука | https://www.youtube.com/watch?v=wbiTcJg9zaU | Стандартная лицензия YouTube, без повторной публикации | Справка: правила стойки (раскрытие стоп 10–15°, таз над стопами, распределение веса 60/40, опущенная грудь) | Прочитан, положения учтены в `docs/STANCE.md` и метриках стойки |
-| 1.2 | Fivics Technical, Kapitel 1: Haltung | Канал Fivics Technical | https://www.youtube.com/watch?v=hikR4N_qfD4 | Стандартная лицензия YouTube | Справка: виды стойки (square, open) | Просмотрено по оглавлению, в обучении не использовалось |
-| 1.3 | How To Shoot A Recurve Bow – Olympic Archery Technique | Видеоматериал по технике олимпийского рекурсивного лука | https://www.youtube.com/watch?v=rDlLPWyKJwY | Стандартная лицензия YouTube | Справка: последовательность фаз выстрела (стойка, постановка, натяжение, якорь, раскрытие, выпуск, сопровождение) | Просмотрено по оглавлению, в обучении не использовалось |
-| 1.4 | Archery (статья) | Wikipedia (English) | https://en.wikipedia.org/wiki/Archery | CC BY-SA 4.0 | Справка: нейтральная и открытая стойка, описание современной формы | Прочитан, в обучении не использовалось |
-| 1.5 | Archery in slow motion S01E05 | Видеосерия о стрельбе с замедленной съёмкой, канал на YouTube | https://www.youtube.com/watch?v=Vea873hZ82A | Стандартная лицензия YouTube; локальное использование для исследования | Обучающий кандидат: 421 кадр, из них 43 кадра (каждый десятый) с автоматической разметкой | Выделены кадры и выполнена автоматическая разметка (псевдоразметка); ручная проверка не выполнена |
+| 1.1 | Recurve Form Series, Episode 4: „Set Position: Stance and Posture“ | Öffentliches Coaching-Video eines Trainerkanals für Recurvebogen | https://www.youtube.com/watch?v=wbiTcJg9zaU | Standardlizenz YouTube, keine Weiterveröffentlichung | Referenz: Regeln für den Stand (Öffnung 10–15°, Becken über den Füßen, Gewichtsverteilung 60/40, Brust nach unten) | Gelesen, Aussagen in `docs/STANCE.md` und den Standmetriken berücksichtigt |
+| 1.2 | Fivics Technical, Kapitel 1: Haltung | Kanal Fivics Technical | https://www.youtube.com/watch?v=hikR4N_qfD4 | Standardlizenz YouTube | Referenz: Standarten (square, open) | Nach Kapitelübersicht gesichtet, nicht für Training genutzt |
+| 1.3 | How To Shoot A Recurve Bow – Olympic Archery Technique | Videomaterial zur Technik des olympischen Recurvebogens | https://www.youtube.com/watch?v=rDlLPWyKJwY | Standardlizenz YouTube | Referenz: Abfolge der Schussphasen (Stand, Vorbereitung, Auszug, Anker, Öffnung, Lösen, Nachhalten) | Nach Kapitelübersicht gesichtet, nicht für Training genutzt |
+| 1.4 | Archery (Artikel) | Wikipedia (Englisch) | https://en.wikipedia.org/wiki/Archery | CC BY-SA 4.0 | Referenz: neutraler und offener Stand, Beschreibung der modernen Form | Gelesen, nicht für Training genutzt |
+| 1.5 | Archery in slow motion S01E05 | Videoserie über Bogenschießen in Zeitlupe, YouTube-Kanal | https://www.youtube.com/watch?v=Vea873hZ82A | Standardlizenz YouTube; lokale Nutzung für die Forschung | Trainingskandidat: 421 Bilder, davon 43 (jedes zehnte) mit automatischem Label | Bilder ausgewählt und automatisch gelabelt (Pseudolabel); manuelle Prüfung nicht durchgeführt |
 
-## 2. Изображения для проверки и эталона
+## 2. Bilder zur Prüfung und als Referenz
 
-Все изображения получены через открытый каталог Openverse и остаются у локального хранилища. В репозиторий не включаются.
+Alle Bilder stammen aus dem offenen Bildkatalog Openverse und liegen beim lokalen Speicher.
+Sie sind nicht im Repository enthalten.
 
-| № | Описание | Источник | Лицензия | Роль в проекте |
+| Nr. | Beschreibung | Quelle | Lizenz | Rolle im Projekt |
 |---|---|---|---|---|
-| 2.1 | Лучник на Олимпийских играх, Лондон 2012, рекурсивный лук, полная натянутая линия | Flickr, идентификатор 7791797448 | CC BY-NC-ND | Эталонный кадр для проверки позы и метрик (угол локтя лука 151.4°) |
-| 2.2 | Лучник в полный рост, традиционный лук, боковой ракурс | Flickr, идентификатор 2284364148 | CC BY-NC-SA | Проверка позы |
-| 2.3 | Лучники в парке, два изображения (один со спины, один с ребёнком в кадре) | Flickr, идентификаторы 4753078608, 4753078598 | CC BY-SA | Проверка отказоустойчивости |
-| 2.4 | Лучница с рекурсивным луком, фото 2018 года (в кадре держит пучок стрел, не в выстреле) | Wikimedia Commons | CC BY-SA | Только проверка детекции; метрики по кадру не интерпретируются |
+| 2.1 | Bogenschütze bei den Olympischen Spielen London 2012, Recurvebogen, volle Auszugslinie | Flickr, Kennung 7791797448 | CC BY-NC-ND | Referenzbild für Prüfung von Pose und Metriken (Ellbogenwinkel des Bogenarms 151.4°) |
+| 2.2 | Bogenschütze in voller Körpergröße, traditioneller Bogen, Seitenansicht | Flickr, Kennung 2284364148 | CC BY-NC-SA | Prüfung der Pose |
+| 2.3 | Bogenschützen im Park, zwei Bilder (eines von hinten, eines mit Kind im Bild) | Flickr, Kennungen 4753078608, 4753078598 | CC BY-SA | Prüfung der Robustheit |
+| 2.4 | Bogenschützin mit Recurvebogen, Foto von 2018 (hält im Bild ein Bündel Pfeile, nicht im Schuss) | Wikimedia Commons | CC BY-SA | Nur Prüfung der Erkennung; Metriken für dieses Bild werden nicht interpretiert |
 
-Точные идентификаторы и даты загрузки ведутся в локальном реестре и совпадают с этим списком.
+Genaue Kennungen und Ladedaten werden im lokalen Register geführt und entsprechen dieser Liste.
 
-## 3. Веса моделей позы
+## 3. Gewichte der Posenmodelle
 
-| № | Модель | Происхождение | Лицензия (по апстриму) | Роль в проекте |
+| Nr. | Modell | Herkunft | Lizenz (laut Ursprung) | Rolle im Projekt |
 |---|---|---|---|---|
-| 3.1 | MediaPipe Pose Landmarker (`pose_landmarker_full`, `pose_landmarker_lite`) | Google, пакет `mediapipe` 0.10.30 | Apache-2.0 | Базовая линия оценки позы, 33 точки |
-| 3.2 | RTMPose-M, ONNX, COCO-17 | Репозиторий `bukuroo/RTMPose-ONNX` на Hugging Face, исходная модель MMPose | Apache-2.0 (MMPose) | Бэкенд RTMPose в `src/archery_trainer/rtmpose.py`, проверка на эталонном кадре |
-| 3.3 | RTMW-x-L whole-body (COCO-WholeBody, 133 точки) | OpenMMLab через пакет `rtmlib` | Apache-2.0 (MMPose) | Автоматическая разметка тела, лица и кистей для кандидатов в обучающий набор |
-| 3.4 | YOLOX-M (детектор человека) | OpenMMLab через пакет `rtmlib` | Apache-2.0 | Детекция участника кадра для разметки |
+| 3.1 | MediaPipe Pose Landmarker (`pose_landmarker_full`, `pose_landmarker_lite`) | Google, Paket `mediapipe` 0.10.30 | Apache-2.0 | Vergleichsbasis der Posenschätzung, 33 Punkte |
+| 3.2 | RTMPose-M, ONNX, COCO-17 | Repository `bukuroo/RTMPose-ONNX` auf Hugging Face, ursprüngliches Modell von MMPose | Apache-2.0 (MMPose) | RTMPose-Backend in `src/archery_trainer/rtmpose.py`, Prüfung am Referenzbild |
+| 3.3 | RTMW-x-L Whole-Body (COCO-WholeBody, 133 Punkte) | OpenMMLab über das Paket `rtmlib` | Apache-2.0 (MMPose) | Automatische Annotation von Körper, Gesicht und Händen für Trainingskandidaten |
+| 3.4 | YOLOX-M (Personendetektor) | OpenMMLab über das Paket `rtmlib` | Apache-2.0 | Erkennung der Person im Bild für die Annotation |
 
-Лицензии указаны по апстриму и должны проверяться перед публикацией обученной модели.
+Die Lizenzen sind laut Ursprung angegeben und müssen vor der Veröffentlichung eines
+trainierten Modells erneut geprüft werden.
 
-## 4. Программные зависимости
+## 4. Softwareabhängigkeiten
 
-| Пакет | Назначение | Лицензия |
+| Paket | Zweck | Lizenz |
 |---|---|---|
-| OpenCV (`opencv-python`) | Чтение видео, отрисовка | Apache-2.0 |
-| NumPy | Вычисления | BSD-3-Clause |
-| ONNX Runtime | Инференс RTMPose | MIT |
-| yt-dlp | Загрузка видео для исследования | Unlicense |
-| rtmlib | Обёртка для весов OpenMMLab | Apache-2.0 |
-| pytest | Тесты | MIT |
+| OpenCV (`opencv-python`) | Lesen von Videos, Zeichnen | Apache-2.0 |
+| NumPy | Berechnungen | BSD-3-Clause |
+| ONNX Runtime | Inferenz von RTMPose | MIT |
+| yt-dlp | Herunterladen von Videos für die Forschung | Unlicense |
+| rtmlib | Wrapper für die Gewichte von OpenMMLab | Apache-2.0 |
+| pytest | Tests | MIT |
 
-## 5. Учтённые, но не использованные источники
+## 5. Gesichtete, aber nicht genutzte Quellen
 
-Производители луков и стрел (сайты с каталогами, руководствами по настройке, видеоканалами). Найдены, но не использованы, так как содержат в основном описание оборудования и не описывают фазы выстрела.
+Hersteller von Bögen und Pfeilen (Katalogseiten, Einstellanleitungen, Videokanäle). Sie wurden
+gesichtet, aber nicht genutzt, weil sie überwiegend Ausrüstung beschreiben und keine
+Schussphasen darstellen.
 
-## 6. Правила ведения списка
+## 6. Regeln für die Pflege der Liste
 
-- Каждый новый источник добавляется до загрузки или использования.
-- Источник без условий использования не используется для обучения.
-- Видео и изображения с запретом коммерческого или производного использования применяются только для проверки, не для обучения опубликованной модели.
+- Jede neue Quelle wird vor dem Herunterladen oder Nutzen eingetragen.
+- Eine Quelle ohne geklärte Nutzungsbedingungen wird nicht für das Training verwendet.
+- Videos und Bilder mit Verbot kommerzieller oder abgeleiteter Nutzung dienen nur der
+  Prüfung und werden nicht für das Training eines veröffentlichten Modells verwendet.
