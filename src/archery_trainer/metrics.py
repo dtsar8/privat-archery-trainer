@@ -359,6 +359,49 @@ def com_offset_ratio(
     return (hip_mid[0] - ankle_mid[0]) / torso_length
 
 
+def support_position_ratio(
+    keypoints: Keypoints, min_visibility: float | None = None
+) -> float:
+    """Return hip-midpoint position within the ankle-to-ankle span (image-x).
+
+    The value is ``(hip_mid_x - min(ankleL_x, ankleR_x)) /
+    (max(ankleL_x, ankleR_x) - min(ankleL_x, ankleR_x))``: 0.5 when the
+    hip midpoint sits midway between the ankles, 0.0/1.0 at the ankles
+    themselves. It is a 2D proxy in image coordinates (see
+    :func:`com_offset_ratio` for the related torso-normalized variant).
+
+    Args:
+        keypoints: Mapping of landmark names to points (``(x, y)``
+            sequences or mappings with ``"x"``/``"y"`` keys).
+        min_visibility: Optional visibility threshold; ``None`` (default)
+            disables filtering, preserving the direct-call behaviour.
+            :func:`compute_metrics` passes its threshold explicitly.
+
+    Returns:
+        Hip-midpoint position within the ankle span (dimensionless).
+
+    Raises:
+        KeyError: If required landmarks (hips, ankles) are missing.
+        ValueError: If both ankles share the same x (span is zero), or a
+            point's ``"visibility"`` is below ``min_visibility``.
+    """
+    hip_mid = _midpoint(
+        _get_point(keypoints, "left_hip", min_visibility=min_visibility),
+        _get_point(keypoints, "right_hip", min_visibility=min_visibility),
+    )
+    left_ankle = _get_point(keypoints, "left_ankle", min_visibility=min_visibility)
+    right_ankle = _get_point(keypoints, "right_ankle", min_visibility=min_visibility)
+    min_ankle_x = min(left_ankle[0], right_ankle[0])
+    max_ankle_x = max(left_ankle[0], right_ankle[0])
+    span = max_ankle_x - min_ankle_x
+    if span == 0.0:
+        raise ValueError(
+            "Cannot compute support_position_ratio: ankle x span is zero "
+            "(both ankles share the same x coordinate)"
+        )
+    return (hip_mid[0] - min_ankle_x) / span
+
+
 def compute_metrics(
     keypoints: Keypoints,
     targets: Mapping[str, Any] | None = None,
@@ -366,7 +409,8 @@ def compute_metrics(
     """Compute all available shot metrics from pose keypoints.
 
     Currently computes ``"bow_arm_angle"``, ``"draw_elbow_proxy"``,
-    ``"stance_width_ratio"`` and ``"com_offset_ratio"`` (the latter two have
+    ``"stance_width_ratio"``, ``"com_offset_ratio"`` and
+    ``"support_position_ratio"`` (the latter three have
     no side settings). Sides
     are read from ``targets`` (keys ``"bow_side"`` and ``"draw_side"``) and
     default to ``"left"`` for the bow arm and ``"right"`` for the draw arm.
@@ -377,7 +421,8 @@ def compute_metrics(
     points without a ``"visibility"`` key (e.g. plain ``(x, y)`` tuples) are
     never rejected for visibility. This filtering applies only here: direct
     calls to :func:`bow_arm_angle` / :func:`draw_elbow_proxy` /
-    :func:`stance_width_ratio` / :func:`com_offset_ratio` without an
+    :func:`stance_width_ratio` / :func:`com_offset_ratio` /
+    :func:`support_position_ratio` without an
     explicit ``min_visibility`` behave as before.
 
     Args:
@@ -416,6 +461,12 @@ def compute_metrics(
         pass
     try:
         metrics["com_offset_ratio"] = com_offset_ratio(
+            keypoints, min_visibility=min_vis
+        )
+    except (KeyError, ValueError):
+        pass
+    try:
+        metrics["support_position_ratio"] = support_position_ratio(
             keypoints, min_visibility=min_vis
         )
     except (KeyError, ValueError):

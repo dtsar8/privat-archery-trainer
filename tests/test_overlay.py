@@ -71,5 +71,42 @@ def test_draw_overlay_malformed_keypoints_do_not_crash():
     assert result.shape == (100, 100, 3)
 
 
+def _full_keypoints():
+    kp = _keypoints()
+    kp.update(
+        {
+            "left_knee": _keypoint(0.35, 0.8),
+            "right_knee": _keypoint(0.65, 0.8),
+            "left_ankle": _keypoint(0.3, 0.95),
+            "right_ankle": _keypoint(0.7, 0.95),
+            "left_heel": _keypoint(0.28, 0.97),
+            "right_heel": _keypoint(0.68, 0.97),
+            "left_foot_index": _keypoint(0.38, 0.99),
+            "right_foot_index": _keypoint(0.78, 0.99),
+        }
+    )
+    return kp
+
+
+def test_draw_overlay_full_legs_and_feet_does_not_crash():
+    frame = np.zeros((100, 100, 3), dtype=np.uint8)
+    result = draw_overlay(frame, _full_keypoints(), [])
+
+    assert result is not None
+    assert result.shape == (100, 100, 3)
+    assert np.any(result != 0)
+
+
+def test_draw_overlay_low_visibility_point_does_not_crash():
+    frame = np.zeros((100, 100, 3), dtype=np.uint8)
+    kp = _full_keypoints()
+    kp["left_knee"] = {"x": 0.35, "y": 0.8, "z": 0.0, "visibility": 0.1}
+    kp["left_ankle"] = {"x": 0.3, "y": 0.95, "z": 0.0, "visibility": 0.0}
+    result = draw_overlay(frame, kp, [])
+
+    assert result is not None
+    assert result.shape == (100, 100, 3)
+
+
 def test_draw_overlay_none_frame_returns_none():
     assert draw_overlay(None, _keypoints(), []) is None

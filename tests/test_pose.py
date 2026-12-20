@@ -14,6 +14,11 @@ def test_required_keypoints_contains_wrists():
     assert "right_wrist" in REQUIRED_KEYPOINTS
 
 
+def test_required_keypoints_contains_knees():
+    assert "left_knee" in REQUIRED_KEYPOINTS
+    assert "right_knee" in REQUIRED_KEYPOINTS
+
+
 def test_pose_estimator_importable_and_constructible_without_mediapipe():
     # Importing the module and constructing the estimator must not require
     # mediapipe (backend is initialized lazily in estimate()).

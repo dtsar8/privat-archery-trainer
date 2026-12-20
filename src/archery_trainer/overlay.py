@@ -20,12 +20,39 @@ _SKELETON_CONNECTIONS: tuple[tuple[str, str], ...] = (
     ("left_hip", "right_hip"),
     ("nose", "left_shoulder"),
     ("nose", "right_shoulder"),
+    ("left_hip", "left_knee"),
+    ("left_knee", "left_ankle"),
+    ("right_hip", "right_knee"),
+    ("right_knee", "right_ankle"),
+    ("left_ankle", "left_foot_index"),
+    ("right_ankle", "right_foot_index"),
+    ("left_heel", "left_foot_index"),
+    ("right_heel", "right_foot_index"),
 )
 
 _POINT_COLOR = (0, 255, 255)  # BGR: yellow
 _LINE_COLOR = (0, 200, 0)  # BGR: green
 _TEXT_COLOR = (255, 255, 255)  # BGR: white
 _TEXT_BG_COLOR = (0, 0, 0)  # BGR: black
+_SUPPORT_LINE_COLOR = (255, 0, 255)  # BGR: magenta
+_COM_LINE_COLOR = (0, 165, 255)  # BGR: orange
+_COM_POINT_COLOR = (0, 0, 255)  # BGR: red
+
+_MIN_VISIBILITY = 0.5
+
+
+def _is_visible(point: Any) -> bool:
+    """Return whether a keypoint passes the visibility gate.
+
+    Points without a ``visibility`` key are drawn as before; points with
+    ``visibility < 0.5`` are neither drawn nor connected.
+    """
+    if not isinstance(point, Mapping) or "visibility" not in point:
+        return True
+    try:
+        return float(point["visibility"]) >= _MIN_VISIBILITY
+    except (TypeError, ValueError):
+        return True
 
 
 def _to_pixel(point: Mapping[str, Any], width: int, height: int) -> tuple[int, int] | None:
@@ -101,6 +128,8 @@ def draw_overlay(frame: Any, keypoints: Mapping[str, Any] | None, issues: Sequen
         for name, point in keypoints.items():
             if not isinstance(point, Mapping):
                 continue
+            if not _is_visible(point):
+                continue
             px = _to_pixel(point, width, height)
             if px is not None:
                 pixel_points[name] = px
@@ -113,6 +142,43 @@ def draw_overlay(frame: Any, keypoints: Mapping[str, Any] | None, issues: Sequen
 
         for px in pixel_points.values():
             cv2.circle(frame, px, 4, _POINT_COLOR, -1, cv2.LINE_AA)
+
+        # Support line (ankle-to-ankle) and centre-of-mass proxy at the
+        # hip midpoint: vertical drop to the lower ankle and a marker.
+        # Defensive: missing/gated points simply skip the extra drawing.
+        try:
+            left_ankle_px = pixel_points.get("left_ankle")
+            right_ankle_px = pixel_points.get("right_ankle")
+            if left_ankle_px is not None and right_ankle_px is not None:
+                cv2.line(
+                    frame,
+                    left_ankle_px,
+                    right_ankle_px,
+                    _SUPPORT_LINE_COLOR,
+                    3,
+                    cv2.LINE_AA,
+                )
+
+            left_hip_px = pixel_points.get("left_hip")
+            right_hip_px = pixel_points.get("right_hip")
+            if left_hip_px is not None and right_hip_px is not None:
+                hip_mid_px = (
+                    (left_hip_px[0] + right_hip_px[0]) // 2,
+                    (left_hip_px[1] + right_hip_px[1]) // 2,
+                )
+                if left_ankle_px is not None and right_ankle_px is not None:
+                    ground_y = max(left_ankle_px[1], right_ankle_px[1])
+                    cv2.line(
+                        frame,
+                        hip_mid_px,
+                        (hip_mid_px[0], ground_y),
+                        _COM_LINE_COLOR,
+                        2,
+                        cv2.LINE_AA,
+                    )
+                cv2.circle(frame, hip_mid_px, 7, _COM_POINT_COLOR, -1, cv2.LINE_AA)
+        except Exception:
+            pass
 
     # Draw issue text block.
     lines = _normalize_issues(issues)

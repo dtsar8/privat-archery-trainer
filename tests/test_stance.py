@@ -12,7 +12,12 @@ from __future__ import annotations
 import pytest
 
 from archery_trainer.issues import DEFAULT_TARGETS, evaluate_shot
-from archery_trainer.metrics import com_offset_ratio, compute_metrics, stance_width_ratio
+from archery_trainer.metrics import (
+    com_offset_ratio,
+    compute_metrics,
+    stance_width_ratio,
+    support_position_ratio,
+)
 from archery_trainer.pose import REQUIRED_KEYPOINTS
 
 
@@ -109,12 +114,76 @@ def test_com_offset_ratio_hip_shift_beyond_boundary_is_issue():
     assert [i["code"] for i in issues] == ["com_offset_ratio_out_of_range"]
 
 
+# --- support_position_ratio ---------------------------------------------------
+
+
+def _support_kp(
+    hip_mid_x: float = 0.4,
+    left_ankle_x: float = 0.2,
+    right_ankle_x: float = 0.6,
+    ankle_vis: float | None = None,
+):
+    """Synthetic keypoints for support_position_ratio.
+
+    Hips are symmetric about ``hip_mid_x``; ankles default to x=0.2/0.6
+    (span 0.4). When ``ankle_vis`` is given, all points are dicts; only
+    the ankles carry that visibility, the rest carry 0.9.
+    """
+
+    def pt(x: float, y: float, vis: float | None = None):
+        if ankle_vis is None:
+            return (x, y)
+        return {"x": x, "y": y, "z": 0.0, "visibility": 0.9 if vis is None else vis}
+
+    return {
+        "left_hip": pt(hip_mid_x - 0.05, 0.5),
+        "right_hip": pt(hip_mid_x + 0.05, 0.5),
+        "left_ankle": pt(left_ankle_x, 1.0, vis=ankle_vis),
+        "right_ankle": pt(right_ankle_x, 1.0, vis=ankle_vis),
+    }
+
+
+def test_support_position_ratio_midway():
+    """hip_mid_x=0.4 between ankles 0.2..0.6 -> (0.4-0.2)/0.4 = 0.5."""
+    assert support_position_ratio(_support_kp()) == pytest.approx(0.5, abs=1e-9)
+
+
+def test_support_position_ratio_at_left_ankle():
+    """hip_mid_x=0.2 == left ankle x -> 0.0."""
+    kp = _support_kp(hip_mid_x=0.2)
+    assert support_position_ratio(kp) == pytest.approx(0.0, abs=1e-9)
+
+
+def test_support_position_ratio_zero_span_raises_and_is_skipped():
+    kp = _support_kp(hip_mid_x=0.4, left_ankle_x=0.4, right_ankle_x=0.4)
+    with pytest.raises(ValueError):
+        support_position_ratio(kp)
+    assert "support_position_ratio" not in compute_metrics(kp)
+
+
+def test_support_position_ratio_low_ankle_visibility_skipped_in_compute_metrics():
+    """Ankle visibility 0.3 (< default 0.5) -> skipped in compute_metrics."""
+    metrics = compute_metrics(_support_kp(ankle_vis=0.3))
+    assert "support_position_ratio" not in metrics
+
+
+def test_support_position_ratio_in_compute_metrics_and_default_targets():
+    metrics = compute_metrics(_support_kp())
+    assert metrics["support_position_ratio"] == pytest.approx(0.5, abs=1e-9)
+    target = DEFAULT_TARGETS["support_position_ratio"]
+    assert target["min"] == 0.25
+    assert target["max"] == 0.75
+    assert evaluate_shot({"support_position_ratio": 0.5}) == []
+
+
 # --- compute_metrics integration --------------------------------------------
 
 def test_compute_metrics_includes_stance_metrics():
     metrics = compute_metrics(_kp())
     assert metrics["stance_width_ratio"] == pytest.approx(0.75, abs=1e-9)
     assert metrics["com_offset_ratio"] == pytest.approx(0.0, abs=1e-9)
+    # hip_mid_x=0 midway between ankles -0.075..0.075 -> 0.5
+    assert metrics["support_position_ratio"] == pytest.approx(0.5, abs=1e-9)
 
 
 def test_compute_metrics_low_ankle_visibility_skips_both_stance_metrics():
@@ -122,6 +191,7 @@ def test_compute_metrics_low_ankle_visibility_skips_both_stance_metrics():
     metrics = compute_metrics(_kp(ankle_vis=0.3))
     assert "stance_width_ratio" not in metrics
     assert "com_offset_ratio" not in metrics
+    assert "support_position_ratio" not in metrics
 
 
 def test_compute_metrics_missing_ankles_skips_without_raising():
@@ -131,3 +201,4 @@ def test_compute_metrics_missing_ankles_skips_without_raising():
     metrics = compute_metrics(kp)  # must not raise
     assert "stance_width_ratio" not in metrics
     assert "com_offset_ratio" not in metrics
+    assert "support_position_ratio" not in metrics
