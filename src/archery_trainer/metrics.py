@@ -24,7 +24,9 @@ Keypoints = Mapping[str, Point]
 _VALID_SIDES = {"left", "right"}
 
 
-def _as_xy(point: Point) -> tuple[float, float]:
+def _as_xy(
+    point: Point, min_visibility: float | None = None
+) -> tuple[float, float]:
     """Normalize a point to an ``(x, y)`` float tuple.
 
     Accepts either a sequence whose first two items are x and y, or a mapping
@@ -33,64 +35,89 @@ def _as_xy(point: Point) -> tuple[float, float]:
 
     Args:
         point: Sequence ``(x, y)`` or mapping with ``"x"`` and ``"y"``.
+        min_visibility: Optional visibility threshold. When not ``None`` and
+            the point is a mapping containing ``"visibility"`` with a value
+            below the threshold, the point is rejected. Points without a
+            ``"visibility"`` key (e.g. plain sequences) are never rejected
+            for visibility.
 
     Returns:
         A tuple ``(x, y)`` of floats.
 
     Raises:
         KeyError: If a mapping point lacks ``"x"`` or ``"y"``.
-        ValueError: If a sequence point has fewer than two coordinates.
+        ValueError: If a sequence point has fewer than two coordinates, or
+            the point's ``"visibility"`` is below ``min_visibility``
+            (``"low visibility"``).
     """
     if isinstance(point, Mapping):
+        if (
+            min_visibility is not None
+            and "visibility" in point
+            and float(point["visibility"]) < min_visibility
+        ):
+            raise ValueError("low visibility")
         return float(point["x"]), float(point["y"])
     if len(point) < 2:
         raise ValueError("Point must contain at least x and y coordinates")
     return float(point[0]), float(point[1])
 
 
-def _get_point(keypoints: Keypoints, name: str) -> tuple[float, float]:
+def _get_point(
+    keypoints: Keypoints, name: str, min_visibility: float | None = None
+) -> tuple[float, float]:
     """Return a named point from a keypoints mapping as ``(x, y)``.
 
     Args:
         keypoints: Mapping of landmark names to points (sequences or
             ``"x"``/``"y"`` mappings).
         name: Landmark name to retrieve.
+        min_visibility: Optional visibility threshold forwarded to
+            :func:`_as_xy`; ``None`` (default) disables visibility filtering.
 
     Returns:
         The ``(x, y)`` tuple associated with ``name``.
 
     Raises:
         KeyError: If ``name`` is not present in ``keypoints``.
-        ValueError: If the point does not contain at least x and y coordinates.
+        ValueError: If the point does not contain at least x and y coordinates,
+            or its ``"visibility"`` is below ``min_visibility``.
     """
     if name not in keypoints:
         raise KeyError(f"Missing keypoint: {name!r}")
     try:
-        return _as_xy(keypoints[name])
+        return _as_xy(keypoints[name], min_visibility=min_visibility)
     except (KeyError, IndexError, TypeError, ValueError) as exc:
+        if str(exc) == "low visibility":
+            raise ValueError("low visibility") from exc
         raise ValueError(
             f"Keypoint {name!r} must contain at least x and y coordinates"
         ) from exc
 
 
-def _side_point(keypoints: Keypoints, base: str, side: str) -> tuple[float, float]:
+def _side_point(
+    keypoints: Keypoints, base: str, side: str, min_visibility: float | None = None
+) -> tuple[float, float]:
     """Return a side-specific landmark (e.g. ``left_shoulder``).
 
     Args:
         keypoints: Mapping of landmark names to points.
         base: Base landmark name such as ``"shoulder"`` or ``"elbow"``.
         side: Body side, either ``"left"`` or ``"right"``.
+        min_visibility: Optional visibility threshold forwarded to
+            :func:`_get_point`; ``None`` (default) disables filtering.
 
     Returns:
         The point for ``f"{side}_{base}"``.
 
     Raises:
-        ValueError: If ``side`` is not supported.
+        ValueError: If ``side`` is not supported, or the point's
+            ``"visibility"`` is below ``min_visibility``.
         KeyError: If the requested landmark is missing.
     """
     if side not in _VALID_SIDES:
         raise ValueError(f"Invalid side {side!r}; expected one of {sorted(_VALID_SIDES)!r}")
-    return _get_point(keypoints, f"{side}_{base}")
+    return _get_point(keypoints, f"{side}_{base}", min_visibility=min_visibility)
 
 
 def angle_3pts(a: Point, b: Point, c: Point) -> float:
@@ -126,7 +153,9 @@ def angle_3pts(a: Point, b: Point, c: Point) -> float:
     return math.degrees(math.acos(cosine))
 
 
-def bow_arm_angle(keypoints: Keypoints, side: str = "left") -> float:
+def bow_arm_angle(
+    keypoints: Keypoints, side: str = "left", min_visibility: float | None = None
+) -> float:
     """Return the bow-arm elbow angle in degrees.
 
     The angle is measured at the elbow between the shoulder-elbow and
@@ -138,21 +167,27 @@ def bow_arm_angle(keypoints: Keypoints, side: str = "left") -> float:
         keypoints: Mapping of landmark names to points.
         side: Bow-arm side, either ``"left"`` or ``"right"``. Defaults to
             ``"left"``.
+        min_visibility: Optional visibility threshold; ``None`` (default)
+            disables filtering, preserving the direct-call behaviour.
+            :func:`compute_metrics` passes its threshold explicitly.
 
     Returns:
         Elbow angle of the bow arm in degrees.
 
     Raises:
-        ValueError: If ``side`` is invalid or the angle is undefined.
+        ValueError: If ``side`` is invalid, the angle is undefined, or a
+            point's ``"visibility"`` is below ``min_visibility``.
         KeyError: If required landmarks are missing.
     """
-    shoulder = _side_point(keypoints, "shoulder", side)
-    elbow = _side_point(keypoints, "elbow", side)
-    wrist = _side_point(keypoints, "wrist", side)
+    shoulder = _side_point(keypoints, "shoulder", side, min_visibility=min_visibility)
+    elbow = _side_point(keypoints, "elbow", side, min_visibility=min_visibility)
+    wrist = _side_point(keypoints, "wrist", side, min_visibility=min_visibility)
     return angle_3pts(shoulder, elbow, wrist)
 
 
-def draw_elbow_proxy(keypoints: Keypoints, side: str = "right") -> float:
+def draw_elbow_proxy(
+    keypoints: Keypoints, side: str = "right", min_visibility: float | None = None
+) -> float:
     """Return a vertical-displacement proxy for the draw elbow.
 
     This metric estimates how far the draw elbow sits above or below the
@@ -169,6 +204,9 @@ def draw_elbow_proxy(keypoints: Keypoints, side: str = "right") -> float:
         keypoints: Mapping of landmark names to points.
         side: Draw-arm side, either ``"left"`` or ``"right"``. Defaults to
             ``"right"``.
+        min_visibility: Optional visibility threshold; ``None`` (default)
+            disables filtering, preserving the direct-call behaviour.
+            :func:`compute_metrics` passes its threshold explicitly.
 
     Returns:
         Vertical displacement of the draw elbow relative to the shoulder-wrist
@@ -180,9 +218,9 @@ def draw_elbow_proxy(keypoints: Keypoints, side: str = "right") -> float:
             line in this formulation).
         KeyError: If required landmarks are missing.
     """
-    shoulder = _side_point(keypoints, "shoulder", side)
-    elbow = _side_point(keypoints, "elbow", side)
-    wrist = _side_point(keypoints, "wrist", side)
+    shoulder = _side_point(keypoints, "shoulder", side, min_visibility=min_visibility)
+    elbow = _side_point(keypoints, "elbow", side, min_visibility=min_visibility)
+    wrist = _side_point(keypoints, "wrist", side, min_visibility=min_visibility)
 
     shoulder_x, shoulder_y = shoulder
     elbow_x, elbow_y = elbow
@@ -209,14 +247,21 @@ def compute_metrics(
     Currently computes ``"bow_arm_angle"`` and ``"draw_elbow_proxy"``. Sides
     are read from ``targets`` (keys ``"bow_side"`` and ``"draw_side"``) and
     default to ``"left"`` for the bow arm and ``"right"`` for the draw arm.
-    A metric is omitted, rather than raising, when its landmarks are missing
-    or when it is mathematically undefined for the given points.
+    A metric is omitted, rather than raising, when its landmarks are missing,
+    when it is mathematically undefined for the given points, or when any of
+    its points carries a ``"visibility"`` below the threshold. The threshold
+    is read from ``targets["min_visibility"]`` and defaults to ``0.5``;
+    points without a ``"visibility"`` key (e.g. plain ``(x, y)`` tuples) are
+    never rejected for visibility. This filtering applies only here: direct
+    calls to :func:`bow_arm_angle` / :func:`draw_elbow_proxy` without an
+    explicit ``min_visibility`` behave as before.
 
     Args:
         keypoints: Mapping of landmark names to points. Points may be ``(x, y)``
             sequences or mappings with ``"x"`` and ``"y"`` keys.
-        targets: Optional settings. Only the ``"bow_side"`` and ``"draw_side"``
-            entries are read here; other entries are ignored.
+        targets: Optional settings. Only the ``"bow_side"``, ``"draw_side"``
+            and ``"min_visibility"`` entries are read here; other entries are
+            ignored.
 
     Returns:
         Mapping of metric name to value. Empty if no metric could be computed.
@@ -224,14 +269,19 @@ def compute_metrics(
     options = targets or {}
     bow_side = options.get("bow_side", "left")
     draw_side = options.get("draw_side", "right")
+    min_vis = float(options.get("min_visibility", 0.5))
 
     metrics: dict[str, float] = {}
     try:
-        metrics["bow_arm_angle"] = bow_arm_angle(keypoints, side=bow_side)
+        metrics["bow_arm_angle"] = bow_arm_angle(
+            keypoints, side=bow_side, min_visibility=min_vis
+        )
     except (KeyError, ValueError):
         pass
     try:
-        metrics["draw_elbow_proxy"] = draw_elbow_proxy(keypoints, side=draw_side)
+        metrics["draw_elbow_proxy"] = draw_elbow_proxy(
+            keypoints, side=draw_side, min_visibility=min_vis
+        )
     except (KeyError, ValueError):
         pass
     return metrics

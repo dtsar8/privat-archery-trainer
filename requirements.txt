@@ -1,4 +1,5 @@
-mediapipe
+# mediapipe pinned: 1.5.0 in this environment is killed (exit 137) when creating Landmarker
+mediapipe==0.10.30
 opencv-python
 numpy
 pytest
