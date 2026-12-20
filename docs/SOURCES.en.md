@@ -80,7 +80,7 @@ checked; full texts are not yet evaluated. Author names are not given.
 
 | No. | Title | Venue, year | DOI / link | Licence | Role in the project |
 |---|---|---|---|---|---|
-| 7.1 | AI-Based Analysis of Archery Shooting Time from Anchoring to Release Using Pose Estimation and Computer Vision | Applied Sciences, 2024 | https://doi.org/10.3390/app142411838 | CC BY | Method for the anchor-to-release duration from pose; comparison with manual timing (MAE 0.34 s) |
+| 7.1 | AI-Based Analysis of Archery Shooting Time from Anchoring to Release Using Pose Estimation and Computer Vision | Applied Sciences, 2024 | https://doi.org/10.3390/app142411838 | CC BY | Method for the anchor-to-release duration from pose; comparison with manual timing (MAE 0.34 s). Full text read, see [`ANCHOR.en.md`](ANCHOR.en.md) |
 | 7.2 | Postural adjustments preceding string release in trained archers | arXiv, 2024 | https://arxiv.org/abs/2402.12389 | arXiv (as stated on the entry) | Postural adjustments before release; force plates |
 | 7.3 | Accuracy Evaluation of 2D MediaPipe-Based Pose Estimation for Archery Posture Detection | JTI, 2026 | https://doi.org/10.15408/jti.v19i1.49778 | open access (licence not checked) | Accuracy of 2D MediaPipe for shooting posture |
 | 7.4 | STRAIGHT: Toward Consistent Archery Form via Video Pose Analysis and Language-Model-Based Feedback | ACM, 2026 | https://doi.org/10.1145/3830397.3841796 | not checked | Video analysis and feedback; title only read |
