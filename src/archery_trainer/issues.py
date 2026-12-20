@@ -25,6 +25,21 @@ DEFAULT_TARGETS: dict[str, dict[str, Any]] = {
         "unit": "px",
         "label": "Draw elbow vertical offset from shoulder-wrist line",
     },
+    # Stance targets (see docs/STANCE.md): uncalibrated starting ranges
+    # derived from full-frame measurements (stance_width/torso ~0.74-0.75,
+    # hip_mid - ankle_mid ~ -0.07..+0.06 torso lengths).
+    "stance_width_ratio": {
+        "min": 0.55,
+        "max": 0.95,
+        "unit": "ratio",
+        "label": "Stance width (ankle distance / torso length)",
+    },
+    "com_offset_ratio": {
+        "min": -0.20,
+        "max": 0.20,
+        "unit": "ratio",
+        "label": "Hip midpoint offset over ankles (image-x proxy / torso length)",
+    },
 }
 
 

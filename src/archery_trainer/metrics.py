@@ -10,7 +10,10 @@ keys, such as the dicts returned by ``pose.PoseEstimator.estimate``.
 Required landmark names for the provided helpers are:
 ``nose``, ``left_shoulder``, ``right_shoulder``, ``left_elbow``,
 ``right_elbow``, ``left_wrist``, ``right_wrist``, ``left_hip``,
-``right_hip``.
+``right_hip``, ``left_ankle``, ``right_ankle`` (the stance metrics also
+accept points with ``left_heel``/``right_heel`` and
+``left_foot_index``/``right_foot_index`` in the mapping, but do not use
+them yet).
 """
 
 from __future__ import annotations
@@ -238,13 +241,133 @@ def draw_elbow_proxy(
     return elbow_y - line_y_at_elbow_x
 
 
+def _midpoint(a: tuple[float, float], b: tuple[float, float]) -> tuple[float, float]:
+    """Return the midpoint of two ``(x, y)`` points."""
+    return ((a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0)
+
+
+def _torso_geometry(
+    keypoints: Keypoints, min_visibility: float | None = None
+) -> tuple[tuple[float, float], tuple[float, float], float]:
+    """Return ``(shoulder_mid, hip_mid, torso_length)``.
+
+    Torso length is the distance between the midpoint of the shoulders
+    and the midpoint of the hips. Raises ``ValueError`` if that distance
+    is zero and ``KeyError`` if any required landmark is missing.
+    """
+    shoulder_mid = _midpoint(
+        _get_point(keypoints, "left_shoulder", min_visibility=min_visibility),
+        _get_point(keypoints, "right_shoulder", min_visibility=min_visibility),
+    )
+    hip_mid = _midpoint(
+        _get_point(keypoints, "left_hip", min_visibility=min_visibility),
+        _get_point(keypoints, "right_hip", min_visibility=min_visibility),
+    )
+    torso_length = math.hypot(
+        shoulder_mid[0] - hip_mid[0], shoulder_mid[1] - hip_mid[1]
+    )
+    if torso_length == 0.0:
+        raise ValueError(
+            "Cannot compute stance metric: torso length is zero "
+            "(shoulder_mid and hip_mid coincide)"
+        )
+    return shoulder_mid, hip_mid, torso_length
+
+
+def stance_width_ratio(
+    keypoints: Keypoints, min_visibility: float | None = None
+) -> float:
+    """Return ankle distance normalized by torso length.
+
+    This is a 2D proxy for stance width ("feet roughly shoulder-width
+    apart", in a neutral stance; Wikipedia, "Modern form"). [name removed]
+    [name removed]'s *Recurve Form Series* Ep. 4 ("Set Position: Stance and
+    Posture") describes an open stance turned 10-15 degrees toward the
+    target line with the feet slightly wider than the shoulders; the
+    open-stance angle itself is *not* measured here (see docs/STANCE.md).
+
+    The value is ``distance(left_ankle, right_ankle) / torso_length``,
+    where torso length is the distance between the shoulder midpoint
+    and the hip midpoint (see :func:`_torso_geometry`). It is
+    dimensionless and therefore comparable across zoom/framing.
+
+    Args:
+        keypoints: Mapping of landmark names to points (``(x, y)``
+            sequences or mappings with ``"x"``/``"y"`` keys).
+        min_visibility: Optional visibility threshold; ``None`` (default)
+            disables filtering, preserving the direct-call behaviour.
+            :func:`compute_metrics` passes its threshold explicitly.
+
+    Returns:
+        Ankle-to-ankle distance divided by torso length.
+
+    Raises:
+        KeyError: If required landmarks (shoulders, hips, ankles) are missing.
+        ValueError: If torso length is zero, or a point's ``"visibility"``
+            is below ``min_visibility``.
+    """
+    _, _, torso_length = _torso_geometry(keypoints, min_visibility=min_visibility)
+    left_ankle = _get_point(keypoints, "left_ankle", min_visibility=min_visibility)
+    right_ankle = _get_point(keypoints, "right_ankle", min_visibility=min_visibility)
+    ankle_distance = math.hypot(
+        left_ankle[0] - right_ankle[0], left_ankle[1] - right_ankle[1]
+    )
+    return ankle_distance / torso_length
+
+
+def com_offset_ratio(
+    keypoints: Keypoints, min_visibility: float | None = None
+) -> float:
+    """Return hip-midpoint offset from ankle midpoint, normalized by torso length.
+
+    This is a 2D proxy for the "hips over feet" element of the set
+    position ([name removed], *Recurve Form Series* Ep. 4): the pelvis should
+    sit roughly over the feet rather than turned/thrown toward the
+    target, with the centre of pressure balanced between the feet. The
+    60/40 forefoot/heel weight distribution [name removed] describes is *not*
+    measured by pose alone (see docs/STANCE.md); this metric only
+    captures the horizontal (image-x) alignment of hips over ankles.
+
+    The value is ``(hip_mid_x - ankle_mid_x) / torso_length``. Sign
+    convention: positive means the hip midpoint is further toward
+    ``+x`` in the image — i.e. toward the target *only if* the target is
+    in the ``+x`` direction in this frame. The target direction in the
+    image is not fixed (it depends on camera side/mirroring), so this is
+    honestly a 2D proxy in image coordinates, not a signed
+    toward/away-from-target measurement.
+
+    Args:
+        keypoints: Mapping of landmark names to points (``(x, y)``
+            sequences or mappings with ``"x"``/``"y"`` keys).
+        min_visibility: Optional visibility threshold; ``None`` (default)
+            disables filtering, preserving the direct-call behaviour.
+            :func:`compute_metrics` passes its threshold explicitly.
+
+    Returns:
+        ``(hip_mid_x - ankle_mid_x) / torso_length`` (dimensionless).
+
+    Raises:
+        KeyError: If required landmarks (shoulders, hips, ankles) are missing.
+        ValueError: If torso length is zero, or a point's ``"visibility"``
+            is below ``min_visibility``.
+    """
+    _, hip_mid, torso_length = _torso_geometry(keypoints, min_visibility=min_visibility)
+    ankle_mid = _midpoint(
+        _get_point(keypoints, "left_ankle", min_visibility=min_visibility),
+        _get_point(keypoints, "right_ankle", min_visibility=min_visibility),
+    )
+    return (hip_mid[0] - ankle_mid[0]) / torso_length
+
+
 def compute_metrics(
     keypoints: Keypoints,
     targets: Mapping[str, Any] | None = None,
 ) -> dict[str, float]:
     """Compute all available shot metrics from pose keypoints.
 
-    Currently computes ``"bow_arm_angle"`` and ``"draw_elbow_proxy"``. Sides
+    Currently computes ``"bow_arm_angle"``, ``"draw_elbow_proxy"``,
+    ``"stance_width_ratio"`` and ``"com_offset_ratio"`` (the latter two have
+    no side settings). Sides
     are read from ``targets`` (keys ``"bow_side"`` and ``"draw_side"``) and
     default to ``"left"`` for the bow arm and ``"right"`` for the draw arm.
     A metric is omitted, rather than raising, when its landmarks are missing,
@@ -253,7 +376,8 @@ def compute_metrics(
     is read from ``targets["min_visibility"]`` and defaults to ``0.5``;
     points without a ``"visibility"`` key (e.g. plain ``(x, y)`` tuples) are
     never rejected for visibility. This filtering applies only here: direct
-    calls to :func:`bow_arm_angle` / :func:`draw_elbow_proxy` without an
+    calls to :func:`bow_arm_angle` / :func:`draw_elbow_proxy` /
+    :func:`stance_width_ratio` / :func:`com_offset_ratio` without an
     explicit ``min_visibility`` behave as before.
 
     Args:
@@ -281,6 +405,18 @@ def compute_metrics(
     try:
         metrics["draw_elbow_proxy"] = draw_elbow_proxy(
             keypoints, side=draw_side, min_visibility=min_vis
+        )
+    except (KeyError, ValueError):
+        pass
+    try:
+        metrics["stance_width_ratio"] = stance_width_ratio(
+            keypoints, min_visibility=min_vis
+        )
+    except (KeyError, ValueError):
+        pass
+    try:
+        metrics["com_offset_ratio"] = com_offset_ratio(
+            keypoints, min_visibility=min_vis
         )
     except (KeyError, ValueError):
         pass

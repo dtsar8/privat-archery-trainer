@@ -20,6 +20,12 @@ REQUIRED_KEYPOINTS = (
     "right_wrist",
     "left_hip",
     "right_hip",
+    "left_ankle",
+    "right_ankle",
+    "left_heel",
+    "right_heel",
+    "left_foot_index",
+    "right_foot_index",
 )
 
 # MediaPipe Pose landmark indices for the required keypoints.
@@ -34,6 +40,12 @@ _MP_LANDMARK_INDEX = {
     "right_wrist": 16,
     "left_hip": 23,
     "right_hip": 24,
+    "left_ankle": 27,
+    "right_ankle": 28,
+    "left_heel": 29,
+    "right_heel": 30,
+    "left_foot_index": 31,
+    "right_foot_index": 32,
 }
 
 
