@@ -2,4 +2,6 @@
 mediapipe==0.10.30
 opencv-python
 numpy
+# onnxruntime: needed only for the RTMPose backend (pretrained ONNX weights)
+onnxruntime
 pytest
