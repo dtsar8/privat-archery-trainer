@@ -1,0 +1,51 @@
+# Shooting sequence textbook (draft, text-based)
+
+German version: [TEXTBOOK.md](TEXTBOOK.md)
+
+> Status: **skeleton**. The order of the phases is derived from the titles of the sources. Most content is **not yet reviewed** and **not confirmed by a coach**. No images, no coordinates, no video excerpts.
+
+## 1. Rules for this textbook
+
+- Each entry is written in own words and carries a source (title, publisher, time mark).
+- Sources are cited like textbook literature.
+- Each section has a status: **reviewed** (content checked), **skeleton** (only the title is known), **confirmed** (a coach has checked it).
+- Target values and tolerances are set by a coach. The textbook describes technique; it does not set norms for individual archers.
+
+## 2. Sequence of the shot
+
+The order follows the chapter structure of the series "Fivics Technical" (published via World Archery). The lessons of Korea Archery Academy use the same order and add the phase "draw and expansion".
+
+| No. | Phase | Source (title) | Status |
+|---|---|---|---|
+| 1 | Stance | Chapter 1: Stance (Fivics); Lecture 01: Stance (Korea Archery Academy) | skeleton |
+| 2 | Grip | Chapter 2: Grip (Fivics); Lecture 02: Grip (Korea Archery Academy) | skeleton |
+| 3 | Nocking | Chapter 3: Nocking (Fivics) | skeleton |
+| 4 | Hooking | Chapter 4: Hooking (Fivics); Lecture 03: Hooking (Korea Archery Academy) | skeleton |
+| 5 | Set-up | Chapter 5: Set-up (Fivics); Lecture 04: Set & Set-up (Korea Archery Academy) | skeleton |
+| 6 | Draw | Chapter 6: Drawing (Fivics); Lecture 05: Draw (Korea Archery Academy) | skeleton |
+| 7 | Expansion (full draw) | Lecture 07: Full Draw & Expansion (Korea Archery Academy) | **reviewed (part)** |
+| 8 | Anchor | Chapter 7: Anchoring (Fivics); Lecture 06: Anchor (Korea Archery Academy); "How To Finally Find Your Anchor Point" (Online Archery Academy) | **reviewed (part)** |
+| 9 | Aiming | Chapter 8: Aiming (Fivics) | skeleton |
+| 10 | Holding | Chapter 9: Holding (Fivics) | skeleton |
+| 11 | Release | Chapter 10: Release (Fivics); Lecture 08: Release & Follow Through (Korea Archery Academy) | skeleton |
+| 12 | Follow-through | Chapter 11: Follow through (Fivics) | skeleton |
+
+## 3. Reviewed sections
+
+### 3.1 Expansion (phase 7)
+
+Source: "Lecture 07. Full Draw & Expansion (English Ver.)", Korea Archery Academy, subtitles in the middle of the video (approximate time mark).
+Content: An additional movement during the draw disturbs the natural full draw and the balance of the shot.
+Status: reviewed (subtitles), not confirmed.
+
+### 3.2 Anchor (phase 8)
+
+Source: "How To Finally Find Your Anchor Point – Recurve Archery Technique", Online Archery Academy, introduction (on-screen label "Hand to neck anchor", 0:01).
+Content: The anchor point is found through contact of the draw hand with a fixed point on the face or neck and through repeatability. One variant is the hand at the neck. The video gives five tips for finding it.
+Status: reviewed (on-screen label), not confirmed.
+
+## 4. Open work
+
+1. For each phase with status "skeleton": review the source, write the content in own words, record the time mark.
+2. A coach checks each section and sets the status to "confirmed" or rejects it.
+3. Only confirmed sections enter the target description for the evaluation model.

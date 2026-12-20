@@ -1,0 +1,51 @@
+# Lehrbuch Schießablauf (Entwurf, textbasiert)
+
+English version: [TEXTBOOK.en.md](TEXTBOOK.en.md)
+
+> Status: **Gerüst**. Die Reihenfolge der Phasen ist aus den Titeln der Quellen abgeleitet. Die Inhalte sind größtenteils **noch nicht ausgewertet** und **nicht durch einen Trainer bestätigt**. Keine Bilder, keine Koordinaten, keine Videoausschnitte.
+
+## 1. Regeln für dieses Lehrbuch
+
+- Jeder Inhalt ist in eigenen Worten formuliert und mit Quelle (Titel, Herausgeber, Zeitmarke) versehen.
+- Quellen werden wie Lehrbuchliteratur zitiert.
+- Jeder Abschnitt erhält einen Status: **ausgewertet** (Inhalt gesichtet), **Gerüst** (nur Titel bekannt), **bestätigt** (Trainer hat geprüft).
+- Sollwerte und Toleranzen legt ein Trainer fest. Das Lehrbuch beschreibt die Technik, es legt keine Normen für einzelne Schützen fest.
+
+## 2. Ablauf des Schusses
+
+Die Reihenfolge folgt der Kapitelstruktur der Serie „Fivics Technical“ (veröffentlicht über World Archery). Der Unterricht der Korea Archery Academy nutzt dieselbe Reihenfolge und ergänzt die Phase „Auszug und Expansion“.
+
+| Nr. | Phase | Quelle (Titel) | Status |
+|---|---|---|---|
+| 1 | Stand | Chapter 1: Stance (Fivics); Lecture 01: Stance (Korea Archery Academy) | Gerüst |
+| 2 | Griff | Chapter 2: Grip (Fivics); Lecture 02: Grip (Korea Archery Academy) | Gerüst |
+| 3 | Einlegen des Pfeils | Chapter 3: Nocking (Fivics) | Gerüst |
+| 4 | Einhaken | Chapter 4: Hooking (Fivics); Lecture 03: Hooking (Korea Archery Academy) | Gerüst |
+| 5 | Aufstellung | Chapter 5: Set-up (Fivics); Lecture 04: Set & Set-up (Korea Archery Academy) | Gerüst |
+| 6 | Auszug | Chapter 6: Drawing (Fivics); Lecture 05: Draw (Korea Archery Academy) | Gerüst |
+| 7 | Expansion (Vollauszug) | Lecture 07: Full Draw & Expansion (Korea Archery Academy) | **ausgewertet (Teil)** |
+| 8 | Anker | Chapter 7: Anchoring (Fivics); Lecture 06: Anchor (Korea Archery Academy); „How To Finally Find Your Anchor Point“ (Online Archery Academy) | **ausgewertet (Teil)** |
+| 9 | Zielen | Chapter 8: Aiming (Fivics) | Gerüst |
+| 10 | Halten | Chapter 9: Holding (Fivics) | Gerüst |
+| 11 | Lösen | Chapter 10: Release (Fivics); Lecture 08: Release & Follow Through (Korea Archery Academy) | Gerüst |
+| 12 | Nachhalten | Chapter 11: Follow through (Fivics) | Gerüst |
+
+## 3. Ausgewertete Abschnitte
+
+### 3.1 Expansion (Phase 7)
+
+Quelle: „Lecture 07. Full Draw & Expansion (English Ver.)“, Korea Archery Academy, Untertitel in der Mitte des Videos (Zeitmarke grob).
+Inhalt: Eine zusätzliche Bewegung während des Auszugs stört den natürlichen Vollauszug und das Gleichgewicht des Schusses.
+Status: ausgewertet (Untertitel), nicht bestätigt.
+
+### 3.2 Anker (Phase 8)
+
+Quelle: „How To Finally Find Your Anchor Point – Recurve Archery Technique“, Online Archery Academy, Einleitung (Einblendung „Hand to neck anchor“, 0:01).
+Inhalt: Der Ankerpunkt wird über den Kontakt der Zughand mit einer festen Stelle am Gesicht oder Hals und über die Wiederholbarkeit gesucht. Eine Variante ist die Hand am Hals. Das Video nennt fünf Hinweise zur Suche.
+Status: ausgewertet (Einblendung), nicht bestätigt.
+
+## 4. Offene Arbeit
+
+1. Für jede Phase mit Status „Gerüst“: Quelle sichten, Inhalt in eigenen Worten schreiben, Zeitmarke eintragen.
+2. Trainer prüft jeden Abschnitt und setzt den Status auf „bestätigt“ oder verwirft ihn.
+3. Erst bestätigte Abschnitte gehen in die Sollbeschreibung für das Auswertungsmodell.
