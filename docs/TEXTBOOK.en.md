@@ -61,6 +61,10 @@ Source: "Lecture 01. Stance (English Ver.)", Korea Archery Academy. Subtitles an
 - **Square stance is the basic stance (about 1:55 to 2:00).** According to the subtitle, the square stance is the simplest basic stance. Close-up from the hip down: the quiver hangs at the hip, the feet stand on the floor, the front toe lies at a white diagonal strip.
 - **No single solution (about 2:00 to 2:08).** According to the subtitle, no stance fits everyone. In the close-up the feet lie at an angle to the strip; the stance differs from archer to archer.
 - **Fine adjustment (about 2:10).** According to the subtitle, the archer should adjust the stance slightly to fit body build and technique. In the frame the feet stay at the strip, the position is unchanged.
+- **Open stance, basic idea (about 2:15).** According to the subtitle, the open stance keeps the back foot unchanged relative to the square stance. Diagram: two footprints parallel in a grid.
+- **Change of the front foot (about 2:17 to 2:20).** According to the subtitle, the front foot moves back instead and the angle shifts outwards. Close-up: the front foot stands at an angle, the back foot stays parallel to the line on the floor.
+- **Overall effect (about 2:21).** According to the subtitle, the stance as a whole opens the body towards the target.
+- **Benefit for back tension (about 2:24).** According to the subtitle, the open stance lets the archer use and feel the back tension better. In the frame an instructor and an archer stand side by side; the bow is horizontal at full draw.
 - **Square stance (about 1:40 to 1:50).** Feet parallel to the shooting line, the feet stand on a floor marking. According to the subtitle, the square stance is a good basic stance for beginners to learn.
 - **Stance type, alternative (about 2:20).** According to the subtitle, the front foot moves back and the angle shifts outwards. An inset diagram shows the foot positions.
 - **Open stance (about 2:40).** According to the subtitle, the open stance can reduce body sway caused by wind and increase stability. In the frame the instructor adjusts the archer's arm from the front.
