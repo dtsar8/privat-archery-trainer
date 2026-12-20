@@ -1,68 +1,66 @@
 # archery-form-trainer
 
-Deutsche Version: [README.de.md](README.de.md)
+## Zweck
 
-## Purpose
+Das Projekt entwickelt ein spezialisiertes lokales Modell, das Schützen hilft, Fehler in der eigenen Technik beim klassischen olympischen Recurvebogen zu erkennen. Das Modell wird auf Daten trainiert, die während des Schießens mit Kameras aufgenommen werden. Es ersetzt keinen Trainer und vergibt keine sportlichen Wertungen: Es zeigt, in welcher Schussphase und um wie viel die Körperhaltung von der in Lehrmaterialien beschriebenen Referenz abweicht.
 
-The project develops a specialised local model that helps an archer identify flaws in their own technique with the classic Olympic recurve bow. The model is trained on data recorded by cameras during the shooting itself. It does not replace a coach and does not produce sporting scores: it shows in which phase of the shot, and by how much, the body position deviates from the reference described in instructional material.
+## Was das System leistet
 
-## What the system does
+- Zeichnet das Schießen mit einer oder mehreren Kameras auf (mindestens eine, Seitenansicht, feststehendes Stativ). Jeder Schuss wird als eigener Abschnitt geschnitten.
+- Schätzt die Pose: Oberkörper, Kopf, Gesichtskontur (Kinn und Lippen für den Anker), Hände, Knie und Füße.
+- Berechnet messbare Größen je Schussphase: Stand, Vorbereitung, Auszug, Anker, Öffnung, Lösen, Nachhalten.
+- Vergleicht die Größen mit Referenzbereichen und meldet, welcher Parameter in welcher Phase abweicht.
+- Erzeugt eine Zeitlupenwiederholung des Schusses: tatsächliche Haltung und Referenz als Konturen, mit Textbeschreibung des Sollzustands.
+- Speichert die Schusshistorie lokal.
 
-- Records shooting with one or more cameras (at least one, side view, fixed tripod). Each shot is cut into a separate clip.
-- Estimates pose: torso, head, facial contour (chin and lips for the anchor), hands, knees and feet.
-- Computes measurable quantities per shot phase: stance, set-up, draw, anchor, expansion, release, follow-through.
-- Compares the quantities with reference ranges and reports which parameter deviates and in which phase.
-- Produces a slow-motion replay of the shot with the actual position and the reference drawn as contours, with a text note on what should happen instead.
-- Stores the shot history locally.
+## Was das System nicht leistet
 
-## What the system does not do
+- Keine Bewertung von Ergebnissen (Ringe).
+- Keine medizinischen Empfehlungen.
+- Keine Übertragung von Videos oder Daten in die Cloud; die Verarbeitung ist lokal.
+- Keine Identifizierung von Personen.
 
-- It does not score results.
-- It does not give medical advice.
-- It does not send video or data to the cloud; processing is local.
-- It does not identify individuals.
+## Modell und Training
 
-## Model and training
+- Grundlage: fertige Posengewichte RTMPose und RTMW (COCO-17 und Whole-Body) mit offenen Lizenzen; MediaPipe Pose dient als Vergleichsbasis.
+- Feinabstimmung: Ein spezialisiertes lokales Modell wird auf einem gelabelten Satz von Schussbildern feinabgestimmt. Der Satz stammt aus offenen Quellen (siehe `docs/SOURCES.md`) und aus eigenen Aufnahmen mit schriftlicher Einwilligung der Beteiligten.
+- Trainingshardware: Einplatinenrechner NVIDIA Jetson Orin Nano (CUDA, 8 GB Speicher). Die Inferenz läuft auf einem PC und auf dem Jetson.
+- Referenzbereiche sind Startwerte und nicht kalibriert. Eine Kalibrierung erfordert einen geprüften Aufnahmesatz und Expertenlabel.
 
-- Base: ready-made pose weights RTMPose and RTMW (COCO-17 and whole-body) with open licences; MediaPipe Pose serves as the baseline for comparison.
-- Fine-tuning: a specialised local model fine-tuned on a labelled set of shooting frames. The set is built from open sources (see `docs/SOURCES.md`) and from own recordings made with written consent of the participants.
-- Training hardware: single-board NVIDIA Jetson Orin Nano (CUDA, 8 GB memory). Inference runs on a PC and on the Jetson.
-- Reference ranges are initial and uncalibrated. Calibration requires a verified recording set and expert labelling.
+**Aktueller Trainingsstand:** Die Feinabstimmung wurde nicht durchgeführt. Es gibt automatische Pseudolabels für neun Fotografien und rund vierzig Bilder eines Videos. Sie dienen nur der Prüfung der Verarbeitungskette.
 
-**Current training status:** fine-tuning has not been run. Automatic pseudo-labels exist for nine photographs and about forty frames of one video. They are used only to test the pipeline.
+## Quellen
 
-## Sources
+Alle Quellen für Training, Validierung und Referenz (Titel, Links, Nutzungsbedingungen) sind in [`docs/SOURCES.md`](docs/SOURCES.md) aufgeführt. Video- und Bilddateien Dritter sind nicht im Repository enthalten. Das Repository enthält nur Code, Tests, Konfigurationen, Modellgewichte und Dokumente.
 
-All sources used for training, validation and reference (titles, links, terms of use) are listed in [`docs/SOURCES.md`](docs/SOURCES.md). Third-party video and image files are not included in the repository. The repository contains only code, tests, configurations, model weights and documents.
+## Kameradaten und Datenschutz
 
-## Camera data and privacy
+- Videos werden nur lokal gespeichert und nicht veröffentlicht.
+- Berichte und Ausgaben zeigen Skelett und Konturen; Gesichter werden nicht gespeichert.
+- Aufnahmen von Dritten erfolgen nur mit deren Einwilligung.
 
-- Video is stored locally only and is not published.
-- Reports and output show the skeleton and contours; faces are not stored.
-- Recording third parties is done only with their consent.
+## Einschränkungen
 
-## Limitations
-
-- Two-dimensional projection: depth errors and the arrow line are approximate. Three-dimensional quantities require calibrated multi-camera recording.
-- Background, lighting and clothing affect pose estimation quality.
-- Thresholds do not replace a coach's judgement and need calibration.
-- Training stops when pain occurs.
+- Zweidimensionale Projektion: Tiefenfehler und die Pfeillinie werden näherungsweise bewertet. Dreidimensionale Größen erfordern kalibrierte Mehrkameraaufnahmen.
+- Hintergrund, Licht und Kleidung beeinflussen die Qualität der Posenschätzung.
+- Schwellenwerte ersetzen nicht die Einschätzung eines Trainers und müssen kalibriert werden.
+- Bei Schmerzen ist das Training abzubrechen.
 
 ## Status (2026-12-20)
 
-- Implemented: metric modules, assessment rules, processing pipeline, frame overlay, shot history, command-line interface, RTMPose backend (ONNX). 86 tests pass, 2 skipped.
-- Pose metrics verified on open photographs: bow-arm angle, stance, pelvis position relative to the feet.
-- Not implemented: model training and fine-tuning, own recording set, multi-camera capture, shot phase recognition, slow-motion replay with reference.
+- Umgesetzt: Module für Metriken, Bewertungsregeln, Verarbeitungskette, Bildüberlagerung, Schusshistorie, Kommandozeilenschnittstelle, RTMPose-Backend (ONNX). 86 Tests bestehen, 2 übersprungen.
+- An offenen Fotografien geprüft: Posen-Metriken wie Bogenarmwinkel, Stand, Beckenposition relativ zu den Füßen.
+- Nicht umgesetzt: Training und Feinabstimmung des Modells, eigener Aufnahmesatz, Mehrkameraaufnahme, Erkennung der Schussphasen, Zeitlupenwiederholung mit Referenz.
 
-## Documents
+## Dokumente
 
-- [`IDEA.md`](IDEA.md) — concept.
-- [`docs/SOURCES.md`](docs/SOURCES.md) — sources.
-- [`docs/STANCE.md`](docs/STANCE.md) — stance metrics.
-- [`docs/LIMITS.md`](docs/LIMITS.md) — limitations.
-- [`docs/adr/`](docs/adr/) — architecture decisions.
-- [`PLAN.md`](PLAN.md), [`DECOMPOSITION.md`](DECOMPOSITION.md), [`TEAM.md`](TEAM.md) — plan, decomposition, roles.
+- [`IDEA.md`](IDEA.md) — Konzept.
+- [`docs/SOURCES.md`](docs/SOURCES.md) — Quellen.
+- [`docs/STANCE.md`](docs/STANCE.md) — Standmetriken.
+- [`docs/LIMITS.de.md`](docs/LIMITS.de.md) — Einschränkungen.
+- [`docs/adr/`](docs/adr/) — Architekturentscheidungen.
+- [`PLAN.md`](PLAN.md), [`DECOMPOSITION.md`](DECOMPOSITION.md), [`TEAM.md`](TEAM.md) — Plan, Zerlegung, Rollen.
 
-## Licence
+## Lizenz
 
-MIT (see `LICENSE`). Licences of the weights and data used are listed in `docs/SOURCES.md`.
+MIT (siehe `LICENSE`). Die Lizenzen der verwendeten Gewichte und Daten sind in `docs/SOURCES.md` angegeben.
