@@ -21,6 +21,8 @@ festgelegt.
   https://en.wikipedia.org/wiki/Arrow (abgerufen 2026-12-20).
 - **S4** — arXiv 1511.02250, „The physics of archery: bow, arrow and shooting“ (nur Zusammenfassung gelesen),
   https://arxiv.org/abs/1511.02250 (abgerufen 2026-12-20).
+- **S5** — Wikibooks (Deutsch), Lehrbuch „Bogenschießen“, Lizenz CC BY-SA, https://de.wikibooks.org/wiki/Bogenschie%C3%9Fen (abgerufen 2026-12-20).
+  Methode: Länge des Auszugs (Maßpfeil) zuerst messen, dann Pfeile danach wählen; Zuggewicht wird auf 28 Zoll bezogen. Keine Zahlentabelle für Pfeilmasse oder Spine.
 
 Beide Artikel verweisen auf die Regelwerke von World Archery (WA) und des Deutschen
 Schützenbundes (DSB). Die Regelwerke selbst wurden für diese Liste nicht geöffnet. Vor einer
@@ -79,7 +81,7 @@ werden je Schütze kalibriert.
   nach dem Schützen und der Auszuglänge. Eine Formel aus den Quellen gibt es nicht; der Trainer legt
   sie fest.
 - `arrow_mass_gr` und `arrow_spine`: Pfeilmasse und Spine stammen vom Hersteller oder vom
-  Trainer. Laut S3 brauchen stärkere Bögen steifere Pfeile. Eine Zahlentabelle dazu ist in den
+  Trainer. Die Pfeilwahl beginnt laut S5 mit der gemessenen Auszugslänge. Laut S3 brauchen stärkere Bögen steifere Pfeile. Eine Zahlentabelle dazu ist in den
   genutzten Quellen nicht enthalten.
 - Prüfbereiche in `validate_setup`: Pfeillänge 45 bis 152 cm (historische Spanne aus S3),
   Bogenmasse 0,2 bis 15 kg (nur Plausibilitätsprüfung, keine Quelle).
