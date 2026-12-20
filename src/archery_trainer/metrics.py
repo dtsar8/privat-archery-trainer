@@ -280,8 +280,8 @@ def stance_width_ratio(
     """Return ankle distance normalized by torso length.
 
     This is a 2D proxy for stance width ("feet roughly shoulder-width
-    apart", in a neutral stance; Wikipedia, "Modern form"). [name removed]
-    [name removed]'s *Recurve Form Series* Ep. 4 ("Set Position: Stance and
+    apart", in a neutral stance; Wikipedia, "Modern form"). a public
+    coaching video, *Recurve Form Series*, episode 4 ("Set Position: Stance and
     Posture") describes an open stance turned 10-15 degrees toward the
     target line with the feet slightly wider than the shoulders; the
     open-stance angle itself is *not* measured here (see docs/STANCE.md).
@@ -321,10 +321,10 @@ def com_offset_ratio(
     """Return hip-midpoint offset from ankle midpoint, normalized by torso length.
 
     This is a 2D proxy for the "hips over feet" element of the set
-    position ([name removed], *Recurve Form Series* Ep. 4): the pelvis should
+    position (*Recurve Form Series*, episode 4): the pelvis should
     sit roughly over the feet rather than turned/thrown toward the
     target, with the centre of pressure balanced between the feet. The
-    60/40 forefoot/heel weight distribution [name removed] describes is *not*
+    60/40 forefoot/heel weight distribution described in the same video is *not*
     measured by pose alone (see docs/STANCE.md); this metric only
     captures the horizontal (image-x) alignment of hips over ankles.
 

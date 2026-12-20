@@ -41,7 +41,7 @@ DEFAULT_TARGETS: dict[str, dict[str, Any]] = {
         "label": "Hip midpoint offset over ankles (image-x proxy / torso length)",
     },
     # Uncalibrated starting range (see docs/STANCE.md): hip midpoint
-    # position within the ankle-to-ankle span; measured on [name removed]
+    # position within the ankle-to-ankle span; measured on a reference Olympic photo (London 2012)
     # at ~0.59 (hip_mid_x 0.333, ankles 0.246..0.394:
     # (0.333 - 0.246) / 0.148 = 0.588).
     "support_position_ratio": {

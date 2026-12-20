@@ -1,6 +1,6 @@
 # README — archery-form-trainer
 
-Project: archery-form-trainer (the project repository).
+Project: archery-form-trainer .
 
 ## Project Overview
 

@@ -1,7 +1,7 @@
-# Project Context: archery-form-trainer (the project repository)
+# Project Context: archery-form-trainer 
 
 > Specification for generating documents (TEAM.md, IDEA.md, DECOMPOSITION.md, PLAN.md, README.md).
-> All free agents (helpers) must read this file and follow it.
+> This file is the specification from which the project documents are produced.
 
 ---
 

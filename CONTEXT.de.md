@@ -1,7 +1,7 @@
-# Projektkontext: archery-form-trainer (the project repository)
+# Projektkontext: archery-form-trainer 
 
 > Spezifikation zur Erstellung von Dokumenten (TEAM.md, IDEA.md, DECOMPOSITION.md, PLAN.md, README.md).
-> Alle freien Agenten (Helpers) müssen diese Datei lesen und befolgen.
+> Diese Datei ist die Spezifikation, aus der die Projektdokumente erstellt werden.
 
 ---
 

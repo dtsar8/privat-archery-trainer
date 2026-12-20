@@ -5,7 +5,7 @@
 
 ## Источники
 
-- **[name removed], *Recurve Form Series*, Ep. 4 «Set Position: Stance and
+- ***Recurve Form Series*, episode 4 (public coaching video) «Set Position: Stance and
   Posture»** (глава про стойку):
   - открытая стойка (open stance): ступни развёрнуты примерно на 10–15°
     к линии цели;
@@ -40,7 +40,7 @@
   (max(ankleL_x, ankleR_x) − min(ankleL_x, ankleR_x))` — положение середины
   таза внутри пролёта между лодыжками по x в кадре (0.5 — строго
   посередине, 0/1 — над одной из лодыжек). Некалиброванный целевой
-  диапазон 0.25…0.75 (`issues.DEFAULT_TARGETS`); замер на [name removed] ≈ 0.59
+  диапазон 0.25…0.75 (`issues.DEFAULT_TARGETS`); замер на эталонном олимпийском фото (London 2012) ≈ 0.59
   (hip_mid_x 0.333, лодыжки 0.246…0.394: (0.333−0.246)/0.148 ≈ 0.588).
 
 На оверлее (`overlay.draw_overlay`) теперь рисуются ноги целиком

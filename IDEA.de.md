@@ -1,7 +1,7 @@
 # Projektidee: archery-form-trainer
 
-> Spezifikation des Projekts archery-form-trainer (the project repository).
-> Quelle: README des Repositories the project repository.
+> Spezifikation des Projekts archery-form-trainer .
+> Quelle: README des Repositories.
 
 ## Status
 

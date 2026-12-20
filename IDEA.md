@@ -1,7 +1,7 @@
 # Идея проекта archery-form-trainer
 
-> Спецификация проекта archery-form-trainer (the project repository).
-> Источник: README репозитория the project repository.
+> Спецификация проекта archery-form-trainer .
+> Источник: README репозитория.
 
 ## Статус
 

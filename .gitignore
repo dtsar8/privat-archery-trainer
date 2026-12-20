@@ -6,3 +6,12 @@ videos/
 *.mov
 .env
 .coverage
+
+# Local-only files: process notes, tooling, research notes and dataset registry (not part of the repository)
+AGENTS.md
+.opencode/
+docs/memory/
+datasets/
+tools/
+docs/MODELS_AND_POSE.md
+docs/RESEARCH.md
