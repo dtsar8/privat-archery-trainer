@@ -72,3 +72,27 @@ reviewed but not used, because they mainly describe equipment and do not describ
 - A source without clear terms of use is not used for training.
 - Videos and images that prohibit commercial or derivative use serve validation only and are
   not used to train a published model.
+
+## 7. Scientific articles (recurve, posture, pose analysis)
+
+Search in open databases (OpenAlex, arXiv) on 2026-12-20. Only titles and abstracts were
+checked; full texts are not yet evaluated. Author names are not given.
+
+| No. | Title | Venue, year | DOI / link | Licence | Role in the project |
+|---|---|---|---|---|---|
+| 7.1 | AI-Based Analysis of Archery Shooting Time from Anchoring to Release Using Pose Estimation and Computer Vision | Applied Sciences, 2024 | https://doi.org/10.3390/app142411838 | CC BY | Method for the anchor-to-release duration from pose; comparison with manual timing (MAE 0.34 s) |
+| 7.2 | Postural adjustments preceding string release in trained archers | arXiv, 2024 | https://arxiv.org/abs/2402.12389 | arXiv (as stated on the entry) | Postural adjustments before release; force plates |
+| 7.3 | Accuracy Evaluation of 2D MediaPipe-Based Pose Estimation for Archery Posture Detection | JTI, 2026 | https://doi.org/10.15408/jti.v19i1.49778 | open access (licence not checked) | Accuracy of 2D MediaPipe for shooting posture |
+| 7.4 | STRAIGHT: Toward Consistent Archery Form via Video Pose Analysis and Language-Model-Based Feedback | ACM, 2026 | https://doi.org/10.1145/3830397.3841796 | not checked | Video analysis and feedback; title only read |
+| 7.5 | Identification of temporal factors related to shot performance for indoor recurve archery | 2016 | https://doi.org/10.1080/02640414.2016.1211730 | open access (licence not checked) | Temporal factors in indoor recurve shooting (18 m) |
+| 7.6 | Technical performance differences in elite Olympic recurve archers | 2024 | https://doi.org/10.1080/24748668.2024.2416739 | open access (licence not checked) | Technical differences among Olympic recurve archers |
+| 7.7 | Bow oscillation and its association with shooting accuracy in junior elite recurve archers | 2026 | https://doi.org/10.47197/retos.v83.119720 | open access (licence not checked) | Bow oscillation and shot accuracy |
+| 7.8 | The Biomechanical Construction of Kinetic Chain Synergy in Competitive Recurve Archery | 2025 | https://doi.org/10.70767/jmetp.v2i3.594 | open access (licence not checked) | Kinetic chain in competitive recurve |
+| 7.9 | The Uncontrolled Manifold Concept Reveals That the Structure of Postural Control in Recurve Archers | Journal of Functional Morphology and Kinesiology, 2018 | https://doi.org/10.3390/jfmk3030048 | open access (licence not checked) | Postural control in recurve shooting |
+| 7.10 | Anticipatory postural adjustments during an archery performance | European Journal of Sport Science, 2024 | https://doi.org/10.1002/ejsc.12099 | not checked | Anticipatory postural adjustment |
+| 7.11 | Effect of exercise devised to reduce arm tremor in the sighting phase of archery | PLOS ONE, 2023 | https://doi.org/10.1371/journal.pone.0285223 | open access (licence not checked) | Arm tremor in the aiming phase |
+| 7.12 | Can a Robot Shoot an Olympic Recurve Bow? A preliminary study | arXiv, 2022 | https://arxiv.org/abs/2212.11071 | arXiv (as stated on the entry) | Preliminary study, motion model of the recurve bow |
+
+"open access (licence not checked)" comes from OpenAlex. Before anything beyond citing the
+article and its figures, check the licence on the publisher's page. Articles are cited, not
+copied.
