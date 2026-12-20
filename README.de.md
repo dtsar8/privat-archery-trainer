@@ -1,48 +1,66 @@
-# README — archery-form-trainer
+# archery-form-trainer
 
-Projekt: archery-form-trainer .
+## Zweck
 
-## Projektübersicht
+Das Projekt entwickelt ein spezialisiertes lokales Modell, das Schützen hilft, Fehler in der eigenen Technik beim klassischen olympischen Recurvebogen zu erkennen. Das Modell wird auf Daten trainiert, die während des Schießens mit Kameras aufgenommen werden. Es ersetzt keinen Trainer und vergibt keine sportlichen Wertungen: Es zeigt, in welcher Schussphase und um wie viel die Körperhaltung von der in Lehrmaterialien beschriebenen Referenz abweicht.
 
-**Ziel:** Ein Programm, das einen Schützen von vorne/seitlich mit einer Kamera aufnimmt (Seitenansicht), das Telefon auf einem Stativ, die Körperpose schätzt (MediaPipe Pose / RTMPose) und typische Formfehler anhand messbarer Größen ausgibt: Stand und Schulterausrichtung, Höhe des Bogen-Schultergelenks, Bogenarm-Winkel (Ellbogenwinkel), Zugellenbogen-Proxy, Anker-Konsistenz (Wiederholbarkeit über Schüsse hinweg), Kopfposition sowie Verhalten bei Release/Follow-through.
+## Was das System leistet
 
-**Funktionalität:**
-- Aufnahme des Schützen: der Schütze wird von vorne/seitlich mit einer Kamera aufgenommen (Seitenansicht), das Telefon auf einem Stativ;
-- Schätzung der Körperpose (MediaPipe Pose / RTMPose);
-- Ausgabe typischer Formfehler aus messbaren Größen;
-- Ausgabe pro Schuss: annotiertes Overlay (Video/Skelett) + kurze Fehlerliste (Ist vs. Zielbereich);
-- Verlauf der Schüsse.
+- Zeichnet das Schießen mit einer oder mehreren Kameras auf (mindestens eine, Seitenansicht, feststehendes Stativ). Jeder Schuss wird als eigener Abschnitt geschnitten.
+- Schätzt die Pose: Oberkörper, Kopf, Gesichtskontur (Kinn und Lippen für den Anker), Hände, Knie und Füße.
+- Berechnet messbare Größen je Schussphase: Stand, Vorbereitung, Auszug, Anker, Öffnung, Lösen, Nachhalten.
+- Vergleicht die Größen mit Referenzbereichen und meldet, welcher Parameter in welcher Phase abweicht.
+- Erzeugt eine Zeitlupenwiederholung des Schusses: tatsächliche Haltung und Referenz als Konturen, mit Textbeschreibung des Sollzustands.
+- Speichert die Schusshistorie lokal.
 
-**Geplanter Stack (PC-MVP):** MediaPipe Pose Tasks (33 Keypoints, Handgelenk statt Finger) auf bestehenden Aufnahmen; Schüsse werden manuell markiert/zugeschnitten (keine Auto-Segmentierung); MVP-Metriken: Bogenarm-Winkel (Ellbogenwinkel) und Zugellenbogen-Proxy; später — RTMPose über ONNX Runtime auf Android (Benchmark; Variante/FPS/Thermikverhalten noch nicht verifiziert).
+## Was das System nicht leistet
 
-**Einschränkungen / Limits:**
-- 2D-Pose aus einer einzigen Seitenansicht: Tiefenfehler (z. B. die exakte Pfeillinie) ist nur eine Näherung;
-- die Kamera muss unbeweglich sein (Stativ, Seitenansicht);
-- Hintergrund und Beleuchtung beeinflussen die Pose-Erkennung;
-- das Ziel ersetzt keine Trainerbewertung; Zielbereiche sind Anfangswerte und erfordern eine Kalibrierung mit eigenem Video/Trainer;
-- keine medizinische Empfehlung: bei Schmerzen das Training beenden.
+- Keine Bewertung von Ergebnissen (Ringe).
+- Keine medizinischen Empfehlungen.
+- Keine Übertragung von Videos oder Daten in die Cloud; die Verarbeitung ist lokal.
+- Keine Identifizierung von Personen.
 
-## Team
+## Modell und Training
 
-| Rolle | Verantwortung |
-|---|---|
-| HR | Prozess, SDLC, Mitigationen, Koordination |
-| Tehlid | Design, Architektur, Umsetzungsansätze, ADR |
-| Timlid | Timing, Aufwandsschätzung, Zeitplan |
-| direktor | Scope, Risiken, finale Freigabe |
-| kontrolq | Kontrollpunkte (KTP), Abdeckungsschwellen, Tests, Abnahme |
-| soderlimo zapolneniq | Inhaltsprüfung (README, Anforderungen, Plan gegenüber der Idee) |
+- Grundlage: fertige Posengewichte RTMPose und RTMW (COCO-17 und Whole-Body) mit offenen Lizenzen; MediaPipe Pose dient als Vergleichsbasis.
+- Feinabstimmung: Ein spezialisiertes lokales Modell wird auf einem gelabelten Satz von Schussbildern feinabgestimmt. Der Satz stammt aus offenen Quellen (siehe `docs/SOURCES.md`) und aus eigenen Aufnahmen mit schriftlicher Einwilligung der Beteiligten.
+- Trainingshardware: Einplatinenrechner NVIDIA Jetson Orin Nano (CUDA, 8 GB Speicher). Die Inferenz läuft auf einem PC und auf dem Jetson.
+- Referenzbereiche sind Startwerte und nicht kalibriert. Eine Kalibrierung erfordert einen geprüften Aufnahmesatz und Expertenlabel.
 
-## Erste Schritte
+**Aktueller Trainingsstand:** Die Feinabstimmung wurde nicht durchgeführt. Es gibt automatische Pseudolabels für neun Fotografien und rund vierzig Bilder eines Videos. Sie dienen nur der Prüfung der Verarbeitungskette.
 
-Lesen Sie zuerst die ursprüngliche Projektspezifikation:
+## Quellen
 
-- [CONTEXT.de.md](CONTEXT.de.md) — ursprüngliche Projektspezifikation.
-- [IDEA.de.md](IDEA.de.md) — Ideenanalyse (Repository-README, Einschränkungen, 2D-Proxys, geplanter Stack).
-- [TEAM.de.md](TEAM.de.md) — Team (Rollen und Verantwortlichkeiten).
-- [DECOMPOSITION.de.md](DECOMPOSITION.de.md) — Teile, Unteraufgaben, Umsetzungsansätze.
-- [PLAN.de.md](PLAN.de.md) — SDLC-Plan mit Kontrollpunkten (KTP) und Abdeckungstests.
+Alle Quellen für Training, Validierung und Referenz (Titel, Links, Nutzungsbedingungen) sind in [`docs/SOURCES.md`](docs/SOURCES.md) aufgeführt. Video- und Bilddateien Dritter sind nicht im Repository enthalten. Das Repository enthält nur Code, Tests, Konfigurationen, Modellgewichte und Dokumente.
 
-## Status
+## Kameradaten und Datenschutz
 
-Idee/Konzept (2026-12-14). Kein Code, keine Benchmarks, alle Schwellen unkalibriert.
+- Videos werden nur lokal gespeichert und nicht veröffentlicht.
+- Berichte und Ausgaben zeigen Skelett und Konturen; Gesichter werden nicht gespeichert.
+- Aufnahmen von Dritten erfolgen nur mit deren Einwilligung.
+
+## Einschränkungen
+
+- Zweidimensionale Projektion: Tiefenfehler und die Pfeillinie werden näherungsweise bewertet. Dreidimensionale Größen erfordern kalibrierte Mehrkameraaufnahmen.
+- Hintergrund, Licht und Kleidung beeinflussen die Qualität der Posenschätzung.
+- Schwellenwerte ersetzen nicht die Einschätzung eines Trainers und müssen kalibriert werden.
+- Bei Schmerzen ist das Training abzubrechen.
+
+## Status (2026-12-20)
+
+- Umgesetzt: Module für Metriken, Bewertungsregeln, Verarbeitungskette, Bildüberlagerung, Schusshistorie, Kommandozeilenschnittstelle, RTMPose-Backend (ONNX). 86 Tests bestehen, 2 übersprungen.
+- An offenen Fotografien geprüft: Posen-Metriken wie Bogenarmwinkel, Stand, Beckenposition relativ zu den Füßen.
+- Nicht umgesetzt: Training und Feinabstimmung des Modells, eigener Aufnahmesatz, Mehrkameraaufnahme, Erkennung der Schussphasen, Zeitlupenwiederholung mit Referenz.
+
+## Dokumente
+
+- [`IDEA.md`](IDEA.md) — Konzept.
+- [`docs/SOURCES.md`](docs/SOURCES.md) — Quellen.
+- [`docs/STANCE.md`](docs/STANCE.md) — Standmetriken.
+- [`docs/LIMITS.de.md`](docs/LIMITS.de.md) — Einschränkungen.
+- [`docs/adr/`](docs/adr/) — Architekturentscheidungen.
+- [`PLAN.md`](PLAN.md), [`DECOMPOSITION.md`](DECOMPOSITION.md), [`TEAM.md`](TEAM.md) — Plan, Zerlegung, Rollen.
+
+## Lizenz
+
+MIT (siehe `LICENSE`). Die Lizenzen der verwendeten Gewichte und Daten sind in `docs/SOURCES.md` angegeben.

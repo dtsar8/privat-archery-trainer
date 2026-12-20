@@ -1,48 +1,66 @@
-# README — archery-form-trainer
+# archery-form-trainer
 
-Project: archery-form-trainer .
+## Purpose
 
-## Project Overview
+The project develops a specialised local model that helps an archer identify flaws in their own technique with the classic Olympic recurve bow. The model is trained on data recorded by cameras during the shooting itself. It does not replace a coach and does not produce sporting scores: it shows in which phase of the shot, and by how much, the body position deviates from the reference described in instructional material.
 
-**Goal:** A program that records an archer from a front/side camera view (side view), with a phone on a tripod, estimates body pose (MediaPipe Pose / RTMPose), and reports typical form errors based on measurable quantities: stance and shoulder alignment, bow shoulder joint height, bow arm angle (elbow angle), draw elbow proxy, anchor consistency (repeatability across shots), head position, and release/follow-through behavior.
+## What the system does
 
-**Functionality:**
-- shot recording: the archer is recorded from a front/side camera view (side view), with a phone on a tripod;
-- body pose estimation (MediaPipe Pose / RTMPose);
-- reporting of typical form errors derived from measurable quantities;
-- per-shot output: an annotated overlay (video/skeleton) + a short issue list (actual vs. target range);
-- shot history.
+- Records shooting with one or more cameras (at least one, side view, fixed tripod). Each shot is cut into a separate clip.
+- Estimates pose: torso, head, facial contour (chin and lips for the anchor), hands, knees and feet.
+- Computes measurable quantities per shot phase: stance, set-up, draw, anchor, expansion, release, follow-through.
+- Compares the quantities with reference ranges and reports which parameter deviates and in which phase.
+- Produces a slow-motion replay of the shot with the actual position and the reference drawn as contours, with a text note on what should happen instead.
+- Stores the shot history locally.
 
-**Planned stack (PC MVP):** MediaPipe Pose Tasks (33 keypoints, wrist instead of finger) on existing recordings; shots are marked/cropped manually (no auto-segmentation); MVP metrics: bow arm angle (elbow angle) and draw elbow proxy; later — RTMPose via ONNX Runtime on Android (benchmark; variant/FPS/thermal behavior not yet verified).
+## What the system does not do
 
-**Limitations / Limits:**
-- 2D pose from a single side view: depth error (e.g., the exact arrow line) is only an approximation;
-- the camera must be stationary (tripod, side view);
-- bonus/background and lighting affect pose detection;
-- the goal is not to replace a coach's assessment; target ranges are initial values and require calibration with your own video/coach;
-- no medical advice: stop training if you feel pain.
+- It does not score results.
+- It does not give medical advice.
+- It does not send video or data to the cloud; processing is local.
+- It does not identify individuals.
 
-## Team
+## Model and training
 
-| Role | Responsibility |
-|---|---|
-| HR | process, SDLC, mitigations, coordination |
-| Tehlid | design, architecture, implementation approaches, ADR |
-| Timlid | timing, effort estimation, schedule |
-| direktor | scope, risks, final approval |
-| kontrolq | control gates (KTP), coverage thresholds, tests, acceptance |
-| soderlimo zapolneniq | content review (README, requirements, plan against the idea) |
+- Base: ready-made pose weights RTMPose and RTMW (COCO-17 and whole-body) with open licences; MediaPipe Pose serves as the baseline for comparison.
+- Fine-tuning: a specialised local model fine-tuned on a labelled set of shooting frames. The set is built from open sources (see `docs/SOURCES.md`) and from own recordings made with written consent of the participants.
+- Training hardware: single-board NVIDIA Jetson Orin Nano (CUDA, 8 GB memory). Inference runs on a PC and on the Jetson.
+- Reference ranges are initial and uncalibrated. Calibration requires a verified recording set and expert labelling.
 
-## Getting Started
+**Current training status:** fine-tuning has not been run. Automatic pseudo-labels exist for nine photographs and about forty frames of one video. They are used only to test the pipeline.
 
-First, read the original project specification:
+## Sources
 
-- [CONTEXT.en.md](CONTEXT.en.md) — original project specification.
-- [IDEA.en.md](IDEA.en.md) — idea analysis (repository README, limitations, 2D proxies, planned stack).
-- [TEAM.en.md](TEAM.en.md) — team (roles and responsibilities).
-- [DECOMPOSITION.en.md](DECOMPOSITION.en.md) — parts, subtasks, implementation approaches.
-- [PLAN.en.md](PLAN.en.md) — SDLC plan with control gates (KTP) and coverage tests.
+All sources used for training, validation and reference (titles, links, terms of use) are listed in [`docs/SOURCES.md`](docs/SOURCES.md). Third-party video and image files are not included in the repository. The repository contains only code, tests, configurations, model weights and documents.
 
-## Status
+## Camera data and privacy
 
-Idea/Concept (2026-12-14). No code, no benchmarks, all thresholds uncalibrated.
+- Video is stored locally only and is not published.
+- Reports and output show the skeleton and contours; faces are not stored.
+- Recording third parties is done only with their consent.
+
+## Limitations
+
+- Two-dimensional projection: depth errors and the arrow line are approximate. Three-dimensional quantities require calibrated multi-camera recording.
+- Background, lighting and clothing affect pose estimation quality.
+- Thresholds do not replace a coach's judgement and need calibration.
+- Training stops when pain occurs.
+
+## Status (2026-12-20)
+
+- Implemented: metric modules, assessment rules, processing pipeline, frame overlay, shot history, command-line interface, RTMPose backend (ONNX). 86 tests pass, 2 skipped.
+- Pose metrics verified on open photographs: bow-arm angle, stance, pelvis position relative to the feet.
+- Not implemented: model training and fine-tuning, own recording set, multi-camera capture, shot phase recognition, slow-motion replay with reference.
+
+## Documents
+
+- [`IDEA.md`](IDEA.md) — concept.
+- [`docs/SOURCES.md`](docs/SOURCES.md) — sources.
+- [`docs/STANCE.md`](docs/STANCE.md) — stance metrics.
+- [`docs/LIMITS.md`](docs/LIMITS.md) — limitations.
+- [`docs/adr/`](docs/adr/) — architecture decisions.
+- [`PLAN.md`](PLAN.md), [`DECOMPOSITION.md`](DECOMPOSITION.md), [`TEAM.md`](TEAM.md) — plan, decomposition, roles.
+
+## Licence
+
+MIT (see `LICENSE`). Licences of the weights and data used are listed in `docs/SOURCES.md`.
