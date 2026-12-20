@@ -98,3 +98,18 @@ Zusammenfassung; die Volltexte sind noch nicht ausgewertet. Autorennamen werden 
 Die Lizenzangaben „offen (nicht geprüft)“ stammen aus OpenAlex. Vor einer Verwendung über
 Zitate und Zahlen hinaus ist die Lizenz am Verlagsportal zu prüfen. Aus Artikeln wird nur
 zitiert, nicht kopiert.
+
+## 8. Methodische Quellen zu Ausrüstung und Biomechanik (Russisch, Ukrainisch)
+
+Recherche am 2026-12-20; Volltext geprüft, Zahlen mit Quellenangabe übernommen. Autorennamen werden nicht genannt.
+
+| Nr. | Titel | Erscheinung | Link | Lizenz | Inhalt für das Projekt |
+|---|---|---|---|---|---|
+| 8.1 | Моделювання вібраційних процесів у системі «стрілець—лук—стріла» (Modellierung der Schwingungen im System Schütze–Bogen–Pfeil) | Теорія та методика фізичного виховання, 2008, Nr. 6 | https://www.tmfv.com.ua/journal/article/download/431/425 | offen (Lizenz nicht geprüft) | Zugkraft moderner Bögen; Pfeilmasse und Länge (Beispielwerte, keine Norm) |
+| 8.2 | Вплив людського фактора на функціювання системи «лучник—лук» (Einfluss des Menschen auf das System Schütze–Bogen) | Теорія та методика фізичного виховання, 2008, Nr. 6 | https://www.tmfv.com.ua/journal/article/download/427/422 | offen (Lizenz nicht geprüft) | Zugkraft nach Geschlecht: Männer 20–23 kgf, Frauen 17–19 kgf; Muskelreaktion im Schultergürtel |
+| 8.3 | Электромиографический анализ технических фаз выстрела из лука | Russische Fachzeitschrift, 2025 | https://cyberleninka.ru/article/n/elektromiograficheskiy-analiz-tehnicheskih-faz-vystrela-iz-luka | offen (Lizenz nicht geprüft) | Vier Phasen des Schusses (Zug, Auszug, Lösen, Nachhalten), Bestimmung der Grenzen per Hochgeschwindigkeitsvideo; fünf Spitzensportler |
+
+Ergänzende Werte aus 8.1 (Beispielmodell, kein Normwert): Pfeillänge zum Durchmesser etwa 100:1;
+maximale Biegeschwingung bis 3 % der Pfeillänge; Beispielmasse Pfeilspitze 4,5 g.
+Nicht gefunden: Zusammenhang von Auszugslänge mit Körpergröße oder Armspannweite in offenen Quellen.
+Der Standard der Moskauer Sportbehörde (СМКС-01-023-09) enthält keine Angaben zu Bogen oder Pfeil.

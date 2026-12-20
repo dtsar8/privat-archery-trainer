@@ -96,3 +96,18 @@ checked; full texts are not yet evaluated. Author names are not given.
 "open access (licence not checked)" comes from OpenAlex. Before anything beyond citing the
 article and its figures, check the licence on the publisher's page. Articles are cited, not
 copied.
+
+## 8. Methodological sources on equipment and biomechanics (Russian, Ukrainian)
+
+Search on 2026-12-20; full text checked, numbers taken with the source given. Author names are not listed.
+
+| No. | Title | Venue, year | Link | Licence | Content for the project |
+|---|---|---|---|---|---|
+| 8.1 | Modelling of vibration processes in the archer–bow–arrow system (Ukrainian) | Theory and Methodology of Physical Education, 2008, No. 6 | https://www.tmfv.com.ua/journal/article/download/431/425 | open access (licence not checked) | Draw force of modern bows; arrow mass and length (example values, not norms) |
+| 8.2 | Influence of the human factor on the archer–bow system (Ukrainian) | Theory and Methodology of Physical Education, 2008, No. 6 | https://www.tmfv.com.ua/journal/article/download/427/422 | open access (licence not checked) | Draw force by sex: men 20–23 kgf, women 17–19 kgf; shoulder-girdle muscle reactions |
+| 8.3 | Electromyographic analysis of the technical phases of the shot from a bow (Russian) | Russian journal, 2025 | https://cyberleninka.ru/article/n/elektromiograficheskiy-analiz-tehnicheskih-faz-vystrela-iz-luka | open access (licence not checked) | Four phases of the shot (draw, anchor, release, follow-through); phase limits from high-speed video; five elite archers |
+
+Additional values from 8.1 (example model, not a norm): arrow length to diameter about 100:1;
+maximum bending vibration up to 3 % of arrow length; example tip mass 4.5 g.
+Not found: relation of draw length to body height or arm span in open sources.
+The Moscow sports standard (СМКС-01-023-09) contains no bow or arrow specifications.
