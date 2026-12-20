@@ -42,7 +42,7 @@ Genaue Kennungen und Ladedaten werden im lokalen Register geführt und entsprech
 | Nr. | Modell | Herkunft | Lizenz (laut Ursprung) | Rolle im Projekt |
 |---|---|---|---|---|
 | 3.1 | MediaPipe Pose Landmarker (`pose_landmarker_full`, `pose_landmarker_lite`) | Google, Paket `mediapipe` 0.10.30 | Apache-2.0 | Vergleichsbasis der Posenschätzung, 33 Punkte |
-| 3.2 | RTMPose-M, ONNX, COCO-17 | Repository `bukuroo/RTMPose-ONNX` auf Hugging Face, ursprüngliches Modell von MMPose | Apache-2.0 (MMPose) | RTMPose-Backend in `src/archery_trainer/rtmpose.py`, Prüfung am Referenzbild |
+| 3.2 | RTMPose-M, ONNX, COCO-17 | Repository `bukuroo/RTMPose-ONNX` auf Hugging Face, ursprüngliches Modell von MMPose | Apache-2.0 (MMPose) | RTMPose-Backend in `src/archery_trainer/rtmpose.py`, Prüfung am Referenzbild; lokale Datei `models/rtmpose-m.onnx` (nicht im Repository) |
 | 3.3 | RTMW-x-L Whole-Body (COCO-WholeBody, 133 Punkte) | OpenMMLab über das Paket `rtmlib` | Apache-2.0 (MMPose) | Automatische Annotation von Körper, Gesicht und Händen für Trainingskandidaten |
 | 3.4 | YOLOX-M (Personendetektor) | OpenMMLab über das Paket `rtmlib` | Apache-2.0 | Erkennung der Person im Bild für die Annotation |
 

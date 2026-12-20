@@ -50,7 +50,7 @@ All sources used for training, validation and reference (titles, links, terms of
 
 ## Status (2026-12-20)
 
-- Implemented: metric modules, assessment rules, processing pipeline, frame overlay, shot history, command-line interface, RTMPose backend (ONNX). 86 tests pass, 2 skipped.
+- Implemented: metric modules, assessment rules, processing pipeline, frame overlay, shot history, command-line interface, RTMPose backend (ONNX). 88 tests pass, none skipped.
 - Pose metrics verified on open photographs: bow-arm angle, stance, pelvis position relative to the feet.
 - Not implemented: model training and fine-tuning, own recording set, multi-camera capture, shot phase recognition, slow-motion replay with reference.
 

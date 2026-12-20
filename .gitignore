@@ -16,3 +16,6 @@ tools/
 docs/MODELS_AND_POSE.md
 docs/RESEARCH.md
 ru-local/
+
+# Model weights are kept local (about 54 MB); source and licence are in docs/SOURCES.md
+models/

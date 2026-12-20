@@ -50,7 +50,7 @@ Alle Quellen für Training, Validierung und Referenz (Titel, Links, Nutzungsbedi
 
 ## Status (2026-12-20)
 
-- Umgesetzt: Module für Metriken, Bewertungsregeln, Verarbeitungskette, Bildüberlagerung, Schusshistorie, Kommandozeilenschnittstelle, RTMPose-Backend (ONNX). 86 Tests bestehen, 2 übersprungen.
+- Umgesetzt: Module für Metriken, Bewertungsregeln, Verarbeitungskette, Bildüberlagerung, Schusshistorie, Kommandozeilenschnittstelle, RTMPose-Backend (ONNX). 88 Tests bestehen, keine übersprungen.
 - An offenen Fotografien geprüft: Posen-Metriken wie Bogenarmwinkel, Stand, Beckenposition relativ zu den Füßen.
 - Nicht umgesetzt: Training und Feinabstimmung des Modells, eigener Aufnahmesatz, Mehrkameraaufnahme, Erkennung der Schussphasen, Zeitlupenwiederholung mit Referenz.
 

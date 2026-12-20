@@ -37,7 +37,8 @@ def test_decode_simcc_accepts_2d():
 
 
 def _model_path() -> Path:
-    return Path(os.environ.get("RTMPOSE_MODEL", "/tmp/rtmpose/rtmpose-m.onnx"))
+    root = Path(__file__).resolve().parents[1]
+    return Path(os.environ.get("RTMPOSE_MODEL", root / "models" / "rtmpose-m.onnx"))
 
 
 @pytest.mark.skipif(not _model_path().exists(), reason="RTMPose ONNX model not available")
