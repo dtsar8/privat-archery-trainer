@@ -52,6 +52,9 @@ Source: "Lecture 01. Stance (English Ver.)", Korea Archery Academy. Subtitles an
 - **Stance type (about 2:00).** No single solution fits everyone. The choice depends on the archer.
 - **Closed stance (about 5:00).** A closed stance can make the draw and anchor feel uncomfortable and difficult.
 - **Stance width (about 6:00).** Body balance must be kept throughout the whole shot. In the frame the archer stands side-on, with the bow raised above the head.
+- **Full-body view, shooting stance (about 0:33 to 0:41).** The archer stands side-on to the shooting line, feet about shoulder-width apart, upper body upright. At full draw the bow arm is horizontal and the draw hand is at the face. According to the subtitle, the stance must keep the body centre and balance the same for a consistent technique.
+- **"Class point" outline (about 0:50 to 0:58).** The points appear one after another as a list over the picture: 1. stance type, 2. stance width, 3. pressure and balance of the left and right foot, 4. centre of balance within the feet and body, 5. centre line to the target. At point 4 the subtitle explains that the body centre changes with pressure within the feet.
+- **Chapter card (about 1:02).** "Chapter.1 Stance Type" on an orange background; the section on stance type follows.
 - **Square stance (about 1:40 to 1:50).** Feet parallel to the shooting line, the feet stand on a floor marking. According to the subtitle, the square stance is a good basic stance for beginners to learn.
 - **Stance type, alternative (about 2:20).** According to the subtitle, the front foot moves back and the angle shifts outwards. An inset diagram shows the foot positions.
 - **Open stance (about 2:40).** According to the subtitle, the open stance can reduce body sway caused by wind and increase stability. In the frame the instructor adjusts the archer's arm from the front.
