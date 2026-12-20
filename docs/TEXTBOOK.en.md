@@ -44,6 +44,18 @@ Source: "How To Finally Find Your Anchor Point – Recurve Archery Technique", O
 Content: The anchor point is found through contact of the draw hand with a fixed point on the face or neck and through repeatability. One variant is the hand at the neck. The video gives five tips for finding it.
 Status: reviewed (on-screen label), not confirmed.
 
+### 3.3 Stance (phase 1), lesson 01
+
+Source: "Lecture 01. Stance (English Ver.)", Korea Archery Academy. Subtitles and single frames, status 2026-12-21, time marks rounded to seconds.
+
+- **Outline of the lesson (about 1:00).** Five points: 1. stance type, 2. stance width, 3. pressure and balance on the left and right foot, 4. centre of balance within the feet and body, 5. centre line to the target and alignment of the stance with the target.
+- **Stance type (about 2:00).** No single solution fits everyone. The choice depends on the archer.
+- **Closed stance (about 5:00).** A closed stance can make the draw and anchor feel uncomfortable and difficult.
+- **Stance width (about 6:00).** Body balance must be kept throughout the whole shot. In the frame the archer stands side-on, with the bow raised above the head.
+- Gap: 7:00 to 8:00 not reviewed (advertisement). From 9:00 to 11:39 only partly reviewed.
+
+Status: reviewed (subtitles), not confirmed.
+
 ## 4. Open work
 
 1. For each phase with status "skeleton": review the source, write the content in own words, record the time mark.

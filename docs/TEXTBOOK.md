@@ -44,6 +44,18 @@ Quelle: „How To Finally Find Your Anchor Point – Recurve Archery Technique�
 Inhalt: Der Ankerpunkt wird über den Kontakt der Zughand mit einer festen Stelle am Gesicht oder Hals und über die Wiederholbarkeit gesucht. Eine Variante ist die Hand am Hals. Das Video nennt fünf Hinweise zur Suche.
 Status: ausgewertet (Einblendung), nicht bestätigt.
 
+### 3.3 Stand (Phase 1), Lektion 01
+
+Quelle: „Lecture 01. Stance (English Ver.)“, Korea Archery Academy. Untertitel und Einzelbilder, Stand 2026-12-21, Zeitmarken auf Sekunden gerundet.
+
+- **Gliederung des Unterrichts (ca. 1:00).** Fünf Punkte: 1. Stellungstyp, 2. Stellungsbreite, 3. Druck und Gleichgewicht auf dem linken und rechten Fuß, 4. Schwerpunkt innerhalb der Füße und des Körpers, 5. Mittellinie zum Ziel und Ausrichtung der Stellung zum Ziel.
+- **Stellungstyp (ca. 2:00).** Es gibt keine Lösung, die für alle passt. Die Wahl hängt vom Schützen ab.
+- **Geschlossene Stellung (ca. 5:00).** Eine geschlossene Stellung kann Auszug und Ankergefühl unangenehm und schwer machen.
+- **Stellungsbreite (ca. 6:00).** Die Körperbalance muss während des ganzen Schusses erhalten bleiben. Im Bild steht der Schütze seitlich, der Bogen ist über dem Kopf angehoben.
+- Lücke: 7:00 bis 8:00 nicht ausgewertet (Werbeeinblendung). Ab 9:00 und bis 11:39 nur teilweise gesichtet.
+
+Status: ausgewertet (Untertitel), nicht bestätigt.
+
 ## 4. Offene Arbeit
 
 1. Für jede Phase mit Status „Gerüst“: Quelle sichten, Inhalt in eigenen Worten schreiben, Zeitmarke eintragen.
