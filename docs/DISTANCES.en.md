@@ -10,6 +10,10 @@ A distance counts as **verified** if at least one of the sources below gives it 
 target size. The settings (sight, bow tilt, stance, anchor) are not published in public sources.
 A coach sets them for each archer, bow and distance.
 
+> **Current scope:** recurve bow, indoor, 18 m (keys `indoor-18` and `indoor-18-60`).
+> This is the simplest case: no wind, no weather, few external factors.
+> Deferred but planned: compound bow, outdoor, field/3D, wind at the archer and at the target.
+
 ## 1. Sources
 
 - **S1** — Wikipedia (English), article "Target archery", licence CC BY-SA 4.0,

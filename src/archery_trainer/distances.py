@@ -12,6 +12,13 @@ from typing import Any, Mapping
 
 LOCATIONS = ("indoor", "outdoor", "field")
 
+# Current development scope. Other bows, outdoor distances, field, wind and weather are deferred.
+SCOPE = {
+    "bow": "recurve",
+    "location": "indoor",
+    "distance_keys": ("indoor-18", "indoor-18-60"),
+}
+
 # Source identifiers (S1, S2) are defined in docs/DISTANCES.md, section 1.
 
 
@@ -51,6 +58,11 @@ DISTANCES: tuple[Distance, ...] = (
     Distance("field-variable", None, "field", None, ("S2",), False, "distances change per course; some targets have unknown distance"),
     Distance("clout", None, "outdoor", None, ("S2",), False, "more than 100 m according to the source; exact value per round"),
 )
+
+
+def active_distances() -> list["Distance"]:
+    """Return the distances in the current development scope (recurve, indoor)."""
+    return [d for d in DISTANCES if d.key in SCOPE["distance_keys"]]
 
 
 def distances_for(location: str | None = None, verified_only: bool = False) -> list[Distance]:

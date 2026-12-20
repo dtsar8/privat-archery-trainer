@@ -11,6 +11,10 @@ Scheibengröße angibt. Die Einstellungen (Visier, Neigung, Stand, Anker) sind �
 veröffentlicht. Sie werden vom Trainer für jeden Schützen, jeden Bogen und jede Distanz
 festgelegt.
 
+> **Aktueller Umfang:** Recurvebogen, Halle, 18 m (Schlüssel `indoor-18` und `indoor-18-60`).
+> Der Umfang ist der einfachste Fall: ohne Wind, ohne Wetter, mit wenigen äußeren Einflüssen.
+> Verschoben, aber vorgesehen: Compound-Bogen, Freiluft, Feld/3D, Wind am Schützen und am Ziel.
+
 ## 1. Quellen
 
 - **S1** — Wikipedia (Englisch), Artikel „Target archery“, Lizenz CC BY-SA 4.0,

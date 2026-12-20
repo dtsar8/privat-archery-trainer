@@ -4,6 +4,8 @@ import pytest
 
 from archery_trainer.distances import (
     DISTANCES,
+    SCOPE,
+    active_distances,
     LOCATIONS,
     SETUP_FIELDS,
     distances_for,
@@ -84,3 +86,11 @@ def test_arrow_length_and_bow_mass_are_checked():
     problems = validate_setup(rec)
     assert any("arrow_length_cm" in p for p in problems)
     assert any("bow_mass_kg" in p for p in problems)
+
+
+def test_scope_is_recurve_indoor_18m():
+    assert SCOPE["bow"] == "recurve"
+    assert SCOPE["location"] == "indoor"
+    keys = {d.key for d in active_distances()}
+    assert keys == {"indoor-18", "indoor-18-60"}
+    assert all(d.location == "indoor" and d.metres == 18.0 for d in active_distances())
