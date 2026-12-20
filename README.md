@@ -1,5 +1,7 @@
 # archery-form-trainer
 
+English version: [README.en.md](README.en.md)
+
 ## Zweck
 
 Das Projekt entwickelt ein spezialisiertes lokales Modell, das Schützen hilft, Fehler in der eigenen Technik beim klassischen olympischen Recurvebogen zu erkennen. Das Modell wird auf Daten trainiert, die während des Schießens mit Kameras aufgenommen werden. Es ersetzt keinen Trainer und vergibt keine sportlichen Wertungen: Es zeigt, in welcher Schussphase und um wie viel die Körperhaltung von der in Lehrmaterialien beschriebenen Referenz abweicht.
