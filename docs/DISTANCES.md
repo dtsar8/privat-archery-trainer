@@ -79,11 +79,51 @@ Wind wird später erfasst, nachdem das Modell validiert ist. Die Felder sind vor
 
 ## 6. Schützenprofil
 
-Das Profil enthält die körperlichen Voraussetzungen des Schützen. Die Einteilung in Stufen
-ist ein Startwert ohne Kalibrierung:
+Das Profil erfasst Alter, Geschlecht, Körpergröße, Körpermasse, Auszuglänge, Zuggewicht und
+körperliche Vorbereitung. Ein Profil gehört zu genau einem Schützen. Die Werte werden gemessen
+oder vom Trainer erfasst; sie werden nicht aus anderen Größen berechnet.
 
-- körperliche Vorbereitung: Anfänger, Fortgeschritten, Leistungssportler;
-- Zuggewicht des Bogens (kg), körperliche Masse (kg).
+**Altersklassen** (laut S1; Grenzen gelten für das Alter zum Wettkampfjahr):
+
+| Klasse | Alter | Regel im Modell |
+|---|---|---|
+| `under_15` | unter 15 | Jugendregeln; Distanzen und Scheiben aus dem Regelwerk |
+| `under_18` | 15 bis 17 | Jugendregeln; Distanzen und Scheiben aus dem Regelwerk |
+| `under_21` | 18 bis 20 | Jugendregeln; Distanzen und Scheiben aus dem Regelwerk |
+| `senior` | 21 bis 49 | Liste aus `distances.py`, Status „geprüft“ wie angegeben |
+| `fifty_plus` | 50 und älter | Liste aus `distances.py`, Status „geprüft“ wie angegeben |
+
+Laut S2 gelten für Schüler- und Jugendklassen teilweise abweichende Regeln bei Distanzen und
+Scheibengrößen. S1 nennt die Klassen. Die konkreten Jugenddistanzen stehen im Regelwerk des
+Verbandes (World Archery, Buch 3), das für diese Liste nicht geöffnet wurde.
+
+**Regelstatus je Distanz** (`distance_rule_status`):
+- `age_unknown`: Alter nicht erfasst; keiner Distanz kann eine Regel zugeordnet werden.
+- `junior_rulebook`: unter 18; Distanzen und Scheiben nur aus dem Regelwerk. Erwachsenenwerte
+  werden nicht verwendet.
+- `adult_list`: 18 und älter; die Liste aus Abschnitt 2 gilt, mit Angabe, ob die Distanz geprüft ist.
+
+**Ergonomische Prüfhinweise** (`ergonomic_flags`):
+- `chest_clearance_review`: bei weiblichen Schützen kann die Brust den Freiraum für die Sehne
+  und die Ankerposition einschränken. Brustbezogene Messwerte werden nur nach Prüfung durch
+  den Trainer verglichen. Laut Lehrvideo (Quelle 1.1 in `docs/SOURCES.md`) ist ein Brustschutz
+  die übliche Lösung.
+- `minor_no_adult_targets`: unter 18 oder Alter unbekannt; Erwachsenen-Richtwerte werden nicht
+  angewendet.
+- `draw_weight_coach_confirmation`: Zuggewicht für einen Minderjährigen oder bei unbekanntem
+  Alter erfasst; Bestätigung durch den Trainer erforderlich.
+
+**Körperdaten** (Wertebereiche laut `validate_profile`):
+- Körpergröße 80 bis 230 cm, Körpermasse 20 bis 200 kg, Auszuglänge 30 bis 100 cm,
+  Zuggewicht 0 bis 120 kg.
+- Die Auszuglänge wird gemessen und nicht aus der Körpergröße berechnet.
+- Das Zuggewicht wird mit dem Schützen festgelegt. Für Jugendliche gibt es keine Voreinstellung.
+
+**Körperliche Vorbereitung** (`fitness_level`): Anfänger, Fortgeschritten, Leistungssport.
+Die Einteilung ist ein Startwert ohne Kalibrierung.
+
+**Zielwerte** werden je Altersklasse und Distanz getrennt geführt. Ein Richtwert für Erwachsene
+wird nicht auf Jugendliche oder Schützen unbekannten Alters übertragen.
 
 ## 7. Grenzen
 

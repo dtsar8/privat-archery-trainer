@@ -78,11 +78,50 @@ Wind will be recorded later, once the model is validated. The fields exist and a
 
 ## 6. Archer profile
 
-The profile records the archer's physical preparation. The levels are starting values without
-calibration:
+The profile records age, sex, height, body mass, draw length, draw weight and physical
+preparation. One profile belongs to one archer. Values are measured or recorded by the coach;
+they are not derived from other quantities.
 
-- physical preparation: beginner, intermediate, competitive;
-- draw weight of the bow (kg), body mass (kg).
+**Age classes** (per S1; the limits apply to the age in the competition year):
+
+| Class | Age | Rule in the model |
+|---|---|---|
+| `under_15` | under 15 | youth rules; distances and faces from the rulebook |
+| `under_18` | 15 to 17 | youth rules; distances and faces from the rulebook |
+| `under_21` | 18 to 20 | youth rules; distances and faces from the rulebook |
+| `senior` | 21 to 49 | list in `distances.py`, verification status as stated |
+| `fifty_plus` | 50 and over | list in `distances.py`, verification status as stated |
+
+According to S2, youth and junior classes partly follow different rules for distances and face
+sizes. S1 names the classes. The specific junior distances are in the federation rulebook
+(World Archery, Book 3), which was not opened for this list.
+
+**Rule status per distance** (`distance_rule_status`):
+- `age_unknown`: age not recorded; no rule can be assigned to any distance.
+- `junior_rulebook`: under 18; distances and faces only from the rulebook. Adult values are
+  not used.
+- `adult_list`: 18 and over; the list in section 2 applies, showing whether the distance is
+  verified.
+
+**Ergonomic review flags** (`ergonomic_flags`):
+- `chest_clearance_review`: for female archers the chest can limit the clearance for the string
+  and the anchor position. Chest-related measures are compared only after review by the coach.
+  According to the instructional video (source 1.1 in `docs/SOURCES.en.md`), a chest protector
+  is the usual solution.
+- `minor_no_adult_targets`: under 18 or age unknown; adult reference values are not applied.
+- `draw_weight_coach_confirmation`: draw weight recorded for a minor or unknown age; the coach
+  must confirm it.
+
+**Body data** (ranges per `validate_profile`):
+- height 80 to 230 cm, body mass 20 to 200 kg, draw length 30 to 100 cm, draw weight 0 to 120 kg.
+- Draw length is measured, not calculated from height.
+- Draw weight is set together with the archer. There is no default for young archers.
+
+**Physical preparation** (`fitness_level`): beginner, intermediate, competitive. The levels are
+starting values without calibration.
+
+**Target values** are kept separately for each age class and distance. An adult reference value
+is never transferred to a young archer or to an archer whose age is unknown.
 
 ## 7. Limits
 
