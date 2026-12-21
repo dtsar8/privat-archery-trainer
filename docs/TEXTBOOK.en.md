@@ -81,6 +81,8 @@ Source: "Lecture 01. Stance (English Ver.)", Korea Archery Academy. Subtitles an
 - **Shoulder endurance and draw elbow (about 3:13 to 3:15).** According to the subtitle, good technique also depends on the direction of the draw elbow. The label "Shoulder Endurance" stands next to the shoulder marker; an orange arrow points towards the draw elbow.
 - **Body structure or habit (about 3:16 to 3:19).** According to the subtitle, an outward front shoulder angle can result from body structure or habit. Top-down view at full draw; a red dot with a ring marks the front shoulder joint.
 - **Adjusting the shoulder angle (about 3:19 to 3:20).** According to the subtitle, an archer who experiences an outward front shoulder angle can adjust this angle. The shot shows the same sequence from above.
+- **Red dot fades (2:52 to 2:55).** The red dot at the front shoulder joint fades and disappears.
+- **Full draw, side view (2:56 to 3:00).** According to the subtitle, the effect depends on how open the stance and the shoulders are to the target. The archer stands side-on, feet on a line on the floor; the bow is raised from rest into full draw.
 - **Square stance (about 1:40 to 1:50).** Feet parallel to the shooting line, the feet stand on a floor marking. According to the subtitle, the square stance is a good basic stance for beginners to learn.
 - **Stance type, alternative (about 2:20).** According to the subtitle, the front foot moves back and the angle shifts outwards. An inset diagram shows the foot positions.
 - **Open stance (about 2:40).** According to the subtitle, the open stance can reduce body sway caused by wind and increase stability. In the frame the instructor adjusts the archer's arm from the front.
