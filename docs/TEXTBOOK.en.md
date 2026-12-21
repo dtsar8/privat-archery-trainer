@@ -68,8 +68,12 @@ Source: "Lecture 01. Stance (English Ver.)", Korea Archery Academy. Subtitles an
 - **Back tension in the open stance (about 2:26 to 2:31).** According to the subtitle, the open stance lets the archer use and feel back tension better. In the frame an instructor and an archer stand side by side; the archer draws to full draw.
 - **Instructor's hand on the upper back (about 2:32 to 2:35).** The instructor places a hand on the upper back of the archer and shows the shoulder position. The bow arm is horizontal, the gaze goes to the target.
 - **Alignment with vertical guide lines (about 2:36 to 2:40).** Two dashed vertical lines stand beside the body as an alignment aid. According to the subtitle, the open stance reduces sway from wind and increases stability. In the frame the archer's head sits at the alignment line; an outline marks the head.
-- **Front shoulder angle in the open stance (about 2:45 to 2:50).** According to the subtitle, opening the stance also increases the angle of the front shoulder. Top-down view at full draw. A white line marks the angle from the front shoulder to the bow hand; a white circle marks the bow grip.
-- **Feeling in the front shoulder (about 2:50).** According to the subtitle, the front shoulder can feel weak and unstable. A red dot with a ring marks the shoulder joint.
+- **Open stance and front shoulder angle (2:44 to 2:51, one-second steps).**
+  - 2:44 to 2:45: The instructor and the archer stand side by side. According to the subtitle, the open stance reduces sway from wind.
+  - 2:45: Top-down view at full draw. According to the subtitle, opening the stance also increases the front shoulder angle. No line yet.
+  - 2:46 to 2:49: A white line appears. It runs from the bow grip (white circle) to a vertex at the front shoulder and from there diagonally down along the front arm. The line moves with the arm in the frame.
+  - 2:50: Only the lower part of the line remains; the upper part becomes thinner.
+  - 2:51: According to the subtitle, the front shoulder can feel weak and unstable. A red dot with a pulsing ring marks the shoulder joint.
 - **Dependence on the target (about 2:53 to 2:58).** According to the subtitle, the effect depends on how open the stance and the shoulders are to the target. In the frame: side view at full draw, feet on a line on the floor.
 - **Elbow alignment (about 3:00 to 3:05).** According to the subtitle, the elbow alignment can be in front, which makes full-draw alignment hard to achieve. The shot is a top-down view of the archer: a grey dashed outline frames the front elbow and shoulder. In a side view a red line runs from the string through the body as an aid for the draw-axis alignment.
 - **Stance and result (about 3:05 to 3:08).** According to the subtitle, the open stance produces a change in this respect. In the frame the archer stands side-on at full draw, without guide lines.
