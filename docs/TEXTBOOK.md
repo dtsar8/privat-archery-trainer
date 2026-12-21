@@ -77,8 +77,13 @@ Quelle: „Lecture 01. Stance (English Ver.)“, Korea Archery Academy. Untertit
 - **Abhängigkeit vom Ziel (ca. 2:53 bis 2:58).** Laut Untertitel hängt die Wirkung davon ab, wie offen Stellung und Schultern zum Ziel stehen. Im Bild: Seitenansicht im Vollauszug, Füße auf einer Linie am Boden.
 - **Ausrichtung des Ellbogens (ca. 3:00 bis 3:05).** Laut Untertitel kann die Ellbogenausrichtung vorn liegen und macht dann die Ausrichtung im Vollauszug schwer. Die Aufnahme zeigt den Schützen von oben: Eine gestrichelte graue Kontur umrahmt den vorderen Ellbogen und die Schulter. In der Seitenansicht zieht eine rote Linie von der Sehne durch den Körper, als Hilfe für die Ausrichtung der Zugachse.
 - **Stellung und Ergebnis (ca. 3:05 bis 3:08).** Laut Untertitel: Bei der offenen Stellung entsteht daraus eine Veränderung. Im Bild steht der Schütze seitlich im Vollauszug, ohne Hilfslinien.
-- **Vorderer Schulterwinkel (ca. 3:08 bis 3:12).** Laut Untertitel ist ein richtiger vorderer Schulterwinkel mit Stabilität wichtig. Ein orangener Punkt markiert das Schultergelenk, ein orangener Winkel zeigt die Richtung von der Schulter zum Bogenarm.
-- **Schulterbelastbarkeit und Zugellbogen (ca. 3:13 bis 3:15).** Laut Untertitel hängt eine gute Technik auch von der Richtung des Zugellbogens ab. Die Beschriftung „Shoulder Endurance“ (Schulterausdauer) steht neben dem Schultermarker, ein orangener Pfeil zeigt in Richtung Zugellbogen.
+- **Vorderer Schulterwinkel mit Markierung (3:08 bis 3:15, Schritt je 1 s).**
+  - 3:08: Laut Untertitel sind ein richtiger vorderer Schulterwinkel und Stabilität wichtig. Ein orangener Punkt erscheint am Schultergelenk.
+  - 3:09 bis 3:10: Ein orangener Winkel zieht sich vom Schulterpunkt waagerecht nach rechts und schräg zum Bogenarm.
+  - 3:11: Der Punkt bleibt, die Markierung wird ruhiger.
+  - 3:12: Die Beschriftung „Shoulder Endurance“ (Schulterausdauer) erscheint neben dem Winkel.
+  - 3:13: Ein orangener Pfeil zeigt von links auf den Zugellbogen.
+  - 3:14 bis 3:15: Laut Untertitel hängt gute Technik auch von der Richtung des Zugellbogens ab; der Pfeil verblasst.
 - **Körperbau oder Gewohnheit (ca. 3:16 bis 3:19).** Laut Untertitel kann es an Körperbau oder Gewohnheit liegen, wenn der vordere Schulterwinkel nach außen geht. Aufsicht von oben im Vollauszug; ein roter Punkt mit Ring markiert das vordere Schultergelenk.
 - **Anpassung des Schulterwinkels (ca. 3:19 bis 3:20).** Laut Untertitel kann ein Schütze, der den vorderen Schulterwinkel nach außen erlebt, diesen Winkel anpassen. Die Aufnahme zeigt denselben Ablauf von oben.
 - **Ausklang des roten Punkts (2:52 bis 2:55).** Der rote Punkt am vorderen Schultergelenk verblasst und verschwindet.

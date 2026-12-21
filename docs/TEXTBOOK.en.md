@@ -77,8 +77,13 @@ Source: "Lecture 01. Stance (English Ver.)", Korea Archery Academy. Subtitles an
 - **Dependence on the target (about 2:53 to 2:58).** According to the subtitle, the effect depends on how open the stance and the shoulders are to the target. In the frame: side view at full draw, feet on a line on the floor.
 - **Elbow alignment (about 3:00 to 3:05).** According to the subtitle, the elbow alignment can be in front, which makes full-draw alignment hard to achieve. The shot is a top-down view of the archer: a grey dashed outline frames the front elbow and shoulder. In a side view a red line runs from the string through the body as an aid for the draw-axis alignment.
 - **Stance and result (about 3:05 to 3:08).** According to the subtitle, the open stance produces a change in this respect. In the frame the archer stands side-on at full draw, without guide lines.
-- **Front shoulder angle (about 3:08 to 3:12).** According to the subtitle, a proper front shoulder angle with stability is important. An orange dot marks the shoulder joint; an orange angle shows the direction from the shoulder to the bow arm.
-- **Shoulder endurance and draw elbow (about 3:13 to 3:15).** According to the subtitle, good technique also depends on the direction of the draw elbow. The label "Shoulder Endurance" stands next to the shoulder marker; an orange arrow points towards the draw elbow.
+- **Front shoulder angle with markers (3:08 to 3:15, one-second steps).**
+  - 3:08: According to the subtitle, a proper front shoulder angle and stability are important. An orange dot appears at the shoulder joint.
+  - 3:09 to 3:10: An orange angle runs horizontally from the shoulder point to the right and diagonally towards the bow arm.
+  - 3:11: The dot stays; the marker becomes calmer.
+  - 3:12: The label "Shoulder Endurance" appears next to the angle.
+  - 3:13: An orange arrow points from the left to the draw elbow.
+  - 3:14 to 3:15: According to the subtitle, good technique also depends on the direction of the draw elbow; the arrow fades.
 - **Body structure or habit (about 3:16 to 3:19).** According to the subtitle, an outward front shoulder angle can result from body structure or habit. Top-down view at full draw; a red dot with a ring marks the front shoulder joint.
 - **Adjusting the shoulder angle (about 3:19 to 3:20).** According to the subtitle, an archer who experiences an outward front shoulder angle can adjust this angle. The shot shows the same sequence from above.
 - **Red dot fades (2:52 to 2:55).** The red dot at the front shoulder joint fades and disappears.
